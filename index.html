@@ -873,7 +873,7 @@
       /* ============================================================
          1. CONSTANTES & RÉFÉRENTIELS PÉDAGOGIQUES
          ============================================================ */
-      const STORAGE_KEY = 'pfmp_ms_arago_v3';
+      const STORAGE_KEY = 'pfmp_ms_arago_v4';
 
       const STEPS = [
         { id: 1, short: '1. Identité & PFMP' },
@@ -1091,6 +1091,10 @@
           analyzerText: typeof raw.analyzerText === 'string' ? raw.analyzerText : '',
           manualChecks: Object.assign({}, def.manualChecks, (raw.manualChecks && typeof raw.manualChecks === 'object') ? raw.manualChecks : {})
         };
+
+        if (typeof out.student.photoDataUrl !== 'string' || !out.student.photoDataUrl.startsWith('data:image/')) {
+          out.student.photoDataUrl = '';
+        }
 
         if (!Array.isArray(out.cv.certifications)) out.cv.certifications = def.cv.certifications;
         if (!Array.isArray(out.cv.formations)) out.cv.formations = def.cv.formations;
@@ -1451,16 +1455,21 @@
 
         return `
           <div class="${forExport ? '' : 'a4-sheet'}" style="${forExport ? 'font-family:Calibri,Arial,sans-serif; color:#1F2937; font-size:10pt; line-height:1.4;' : ''}">
-            <div style="border-bottom:3px solid #1B365D; padding-bottom:8px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; gap:12px;">
-              <div style="flex:1;">
-                <div style="font-family:Arial,sans-serif; font-size:18pt; font-weight:bold; color:#1B365D; letter-spacing:0.3px;">${escapeHTML(fullName)}</div>
-                <div style="font-size:9.5pt; color:#374151; margin-top:2px;">
-                  ${escapeHTML(s.cityZip || '[Code postal Ville]')} &nbsp;|&nbsp; ${escapeHTML(s.phone || '06 XX XX XX XX')} &nbsp;|&nbsp; ${escapeHTML(s.email || 'prenom.nom@email.fr')}
-                </div>
-                ${s.mobility ? `<div style="font-size:8.8pt; color:#6B7280; margin-top:2px;">Mobilité : ${escapeHTML(s.mobility)}</div>` : ''}
-              </div>
-              ${s.photoDataUrl ? `<img src="${s.photoDataUrl}" alt="Photo" style="width:24mm; height:30mm; object-fit:cover; border-radius:4px; border:1.5px solid #1B365D;" />` : ''}
-            </div>
+            <table style="width:100%; border-collapse:collapse; border-bottom:3px solid #1B365D; margin-bottom:8px;">
+              <tr>
+                <td style="vertical-align:middle; padding-bottom:8px;">
+                  <div style="font-family:Arial,sans-serif; font-size:18pt; font-weight:bold; color:#1B365D; letter-spacing:0.3px;">${escapeHTML(fullName)}</div>
+                  <div style="font-size:9.5pt; color:#374151; margin-top:2px;">
+                    ${escapeHTML(s.cityZip || '[Code postal Ville]')} &nbsp;|&nbsp; ${escapeHTML(s.phone || '06 XX XX XX XX')} &nbsp;|&nbsp; ${escapeHTML(s.email || 'prenom.nom@email.fr')}
+                  </div>
+                  ${s.mobility ? `<div style="font-size:8.8pt; color:#6B7280; margin-top:2px;">Mobilité : ${escapeHTML(s.mobility)}</div>` : ''}
+                </td>
+                ${(s.photoDataUrl && s.photoDataUrl.startsWith('data:image/')) ? `
+                <td style="width:96px; text-align:right; vertical-align:middle; padding-bottom:8px; padding-left:10px;">
+                  <img src="${s.photoDataUrl}" alt="Photo d'identité" width="88" height="110" style="width:88px; height:110px; object-fit:cover; display:block; margin-left:auto; border:1.5px solid #1B365D; border-radius:4px;" />
+                </td>` : ''}
+              </tr>
+            </table>
 
             <div style="background:#EEF3F9; border-left:4px solid #7A1C24; padding:7px 10px; margin-bottom:8px;">
               <div style="font-family:Arial,sans-serif; font-size:10.5pt; font-weight:bold; color:#1B365D;">
@@ -1725,39 +1734,29 @@
           </div>
 
           <div class="form-section box-soft">
-            <div class="section-label" style="margin-bottom:8px;">🏢 Entreprise / Structure visée</div>
-            <div class="grid-2">
-              <div>
-                <label class="field-label">Nom de la structure</label>
-                <input class="input" type="text" data-bind="company.name" value="${escapeHTML(c.name)}" placeholder="Ex. Centre Commercial Belle Épine" />
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <div id="photo-preview-slot">
+                  ${(s.photoDataUrl && s.photoDataUrl.startsWith('data:image/'))
+                    ? `<img src="${s.photoDataUrl}" alt="Aperçu photo" style="width:64px; height:80px; object-fit:cover; display:block; border-radius:4px; border:1px solid #1B365D;" />`
+                    : `<div style="width:64px; height:80px; border:1px dashed #CBD5E1; border-radius:4px; background:#FFFFFF; display:flex; align-items:center; justify-content:center; text-align:center; font-size:10px; color:#64748B; padding:4px;">Aucune photo</div>`
+                  }
+                </div>
+                <div>
+                  <div class="section-label">📸 Photo d'identité (facultative)</div>
+                  <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Portrait net aux épaules, fond neutre, tenue sobre. Recadrage portrait automatique (4:5).</div>
+                  <div id="photo-status-msg" style="font-size:12px; margin-top:4px; font-weight:700; color:${(s.photoDataUrl && s.photoDataUrl.startsWith('data:image/')) ? 'var(--green-text)' : 'var(--text-muted)'};">
+                    ${(s.photoDataUrl && s.photoDataUrl.startsWith('data:image/')) ? '✅ Photo prête pour le CV' : ''}
+                  </div>
+                </div>
               </div>
-              <div>
-                <label class="field-label">Type de structure</label>
-                <input class="input" type="text" data-bind="company.type" value="${escapeHTML(c.type)}" placeholder="ERP, Sécurité privée, Police Municipale..." />
+              <div class="chips-wrap">
+                <label for="photo-upload-input" class="btn btn-navy btn-sm">
+                  ${(s.photoDataUrl && s.photoDataUrl.startsWith('data:image/')) ? 'Changer la photo' : 'Importer une photo'}
+                </label>
+                <input type="file" id="photo-upload-input" accept="image/jpeg,image/png,image/webp,image/*" class="hidden-input" />
+                ${(s.photoDataUrl && s.photoDataUrl.startsWith('data:image/')) ? `<button type="button" id="btn-remove-photo" class="btn btn-burgundy btn-sm" data-action="remove-photo">Supprimer la photo</button>` : ''}
               </div>
-              <div>
-                <label class="field-label">Destinataire</label>
-                <input class="input" type="text" data-bind="company.recipient" value="${escapeHTML(c.recipient)}" placeholder="À l'attention du Responsable Sécurité" />
-              </div>
-              <div>
-                <label class="field-label">Adresse de l'entreprise</label>
-                <input class="input" type="text" data-bind="company.address" value="${escapeHTML(c.address)}" placeholder="Adresse complète" />
-              </div>
-            </div>
-          </div>
-
-          <div class="form-section box-soft" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
-            <div>
-              <div class="section-label">📸 Photo professionnelle sur le CV (facultative)</div>
-              <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Portrait net aux épaules, fond neutre, tenue sobre. Aucun selfie ni filtre.</div>
-            </div>
-            <div class="chips-wrap">
-              ${s.photoDataUrl ? `<img src="${s.photoDataUrl}" alt="Aperçu" style="width:36px; height:44px; object-fit:cover; border-radius:4px; border:1px solid var(--navy);" />` : ''}
-              <label class="btn btn-navy btn-sm">
-                ${s.photoDataUrl ? 'Changer' : 'Importer une photo'}
-                <input type="file" accept="image/*" id="input-photo-upload" class="hidden-input" />
-              </label>
-              ${s.photoDataUrl ? `<button type="button" class="btn btn-burgundy btn-sm" data-action="remove-photo">Retirer</button>` : ''}
             </div>
           </div>
 
@@ -2165,6 +2164,79 @@
         renderLivePreview();
       }
 
+      function handlePhotoFile(file) {
+        if (!file) return;
+        const statusEl = document.getElementById('photo-status-msg');
+        const showPhotoError = () => {
+          if (statusEl) {
+            statusEl.style.color = 'var(--burgundy)';
+            statusEl.textContent = '⚠️ Format non pris en charge. Utilisez un fichier JPG, PNG ou WebP.';
+          }
+          showToast('Format non pris en charge. Utilisez un fichier JPG, PNG ou WebP.', '⚠️');
+        };
+
+        const reader = new FileReader();
+        reader.onerror = showPhotoError;
+        reader.onload = (ev) => {
+          const rawUrl = ev.target && ev.target.result;
+          if (typeof rawUrl !== 'string' || !rawUrl.startsWith('data:image/')) {
+            showPhotoError();
+            return;
+          }
+
+          const img = new Image();
+          img.onerror = showPhotoError;
+          img.onload = () => {
+            try {
+              const targetW = 240;
+              const targetH = 300;
+              const canvas = document.createElement('canvas');
+              canvas.width = targetW;
+              canvas.height = targetH;
+              const ctx = canvas.getContext('2d');
+
+              // Fond blanc pour les PNG transparents
+              ctx.fillStyle = '#FFFFFF';
+              ctx.fillRect(0, 0, targetW, targetH);
+
+              // Calcul du recadrage cover (ratio 4:5) avec biais vertical vers le haut (25 %)
+              const srcW = img.naturalWidth || img.width;
+              const srcH = img.naturalHeight || img.height;
+              const targetRatio = targetW / targetH;
+              const srcRatio = srcW / srcH;
+
+              let sx = 0, sy = 0, sW = srcW, sH = srcH;
+              if (srcRatio > targetRatio) {
+                sW = srcH * targetRatio;
+                sx = (srcW - sW) / 2;
+              } else {
+                sH = srcW / targetRatio;
+                sy = (srcH - sH) * 0.25;
+              }
+
+              ctx.drawImage(img, sx, sy, sW, sH, 0, 0, targetW, targetH);
+              const dataUrl = canvas.toDataURL('image/jpeg', 0.88);
+
+              if (!dataUrl || !dataUrl.startsWith('data:image/')) {
+                showPhotoError();
+                return;
+              }
+
+              state.student.photoDataUrl = dataUrl;
+              saveStateNow();
+              renderStepContent();
+              renderLivePreview();
+              showToast('Photo recadrée et ajoutée au CV !', '📸');
+            } catch (err) {
+              console.error('Erreur traitement photo :', err);
+              showPhotoError();
+            }
+          };
+          img.src = rawUrl;
+        };
+        reader.readAsDataURL(file);
+      }
+
       /* ============================================================
          9. COPIER-COLLER & EXPORTS (PDF, WORD .DOC, JSON)
          ============================================================ */
@@ -2487,18 +2559,9 @@
         // Upload photo & checkboxes manuelles
         stepContainer.addEventListener('change', (e) => {
           const el = e.target;
-          if (el.id === 'input-photo-upload') {
-            const file = el.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (ev) => {
-              state.student.photoDataUrl = ev.target.result;
-              saveStateNow();
-              renderStepContent();
-              renderLivePreview();
-              showToast('Photo ajoutée au CV !', '📸');
-            };
-            reader.readAsDataURL(file);
+          if (el.id === 'photo-upload-input') {
+            const file = el.files && el.files[0];
+            if (file) handlePhotoFile(file);
             el.value = '';
             return;
           }
