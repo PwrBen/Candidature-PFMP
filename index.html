@@ -1,0 +1,2708 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atelier Candidature PFMP — Bac Pro Métiers de la Sécurité</title>
+  <!-- html2pdf.js chargé en différé (optionnel : secours automatique vers impression A4) -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    /* ============================================================
+       CHARTE GRAPHIQUE INSTITUTIONNELLE — LYCÉE FRANÇOIS ARAGO
+       ============================================================ */
+    :root {
+      --navy: #1B365D;
+      --navy-dark: #122642;
+      --navy-soft: #EEF3F9;
+      --burgundy: #7A1C24;
+      --burgundy-dark: #5C141B;
+      --burgundy-soft: #FDF2F3;
+      --bg-page: #F4F6F9;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text-main: #1F2937;
+      --text-muted: #4A5568;
+      --white: #FFFFFF;
+      --green-bg: #ECFDF5;
+      --green-border: #A7F3D0;
+      --green-text: #065F46;
+      --radius: 10px;
+      --radius-sm: 6px;
+      --shadow: 0 2px 10px rgba(27, 54, 93, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: Calibri, 'Segoe UI', Arial, Helvetica, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    /* ==================== HEADER ==================== */
+    .app-header {
+      background: var(--navy);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.16);
+    }
+
+    .header-inner {
+      max-width: 1580px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      background: var(--burgundy);
+      color: var(--white);
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: #CBD5E1;
+      margin-top: 2px;
+    }
+
+    .level-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      background: rgba(18, 38, 66, 0.85);
+      padding: 4px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .level-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #CBD5E1;
+      font-weight: 700;
+      padding: 0 8px;
+    }
+
+    .lvl-btn {
+      border: none;
+      background: transparent;
+      color: #E2E8F0;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 6px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .lvl-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .lvl-btn.active {
+      background: var(--white);
+      color: var(--navy);
+      font-weight: 700;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ==================== BOUTONS ==================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border: 1px solid transparent;
+      transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+      text-decoration: none;
+    }
+
+    .btn-sm {
+      font-size: 11.5px;
+      padding: 5px 10px;
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: var(--white);
+    }
+    .btn-navy:hover { background: var(--navy-dark); }
+
+    .btn-burgundy {
+      background: var(--burgundy);
+      color: var(--white);
+    }
+    .btn-burgundy:hover { background: var(--burgundy-dark); }
+
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+    .btn-ghost-light:hover { background: rgba(255, 255, 255, 0.22); }
+
+    .btn-outline-navy {
+      background: var(--white);
+      color: var(--navy);
+      border-color: var(--navy);
+    }
+    .btn-outline-navy:hover { background: var(--navy-soft); }
+
+    .btn-outline-gray {
+      background: var(--white);
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+    .btn-outline-gray:hover { background: #F8FAFC; }
+
+    .btn-soft-navy {
+      background: var(--navy-soft);
+      color: var(--navy);
+      border-color: #C5D6EC;
+    }
+    .btn-soft-navy:hover { background: #DCE7F5; }
+
+    .btn-danger-text {
+      background: transparent;
+      color: var(--burgundy);
+      border: none;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .btn-danger-text:hover { text-decoration: underline; }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* ==================== LAYOUT 2 COLONNES ==================== */
+    .main-grid {
+      max-width: 1580px;
+      margin: 0 auto;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 1080px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel-left, .panel-right {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    @media (min-width: 1081px) {
+      .panel-right {
+        position: sticky;
+        top: 78px;
+      }
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    /* ==================== STEPPER ==================== */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (max-width: 600px) {
+      .stepper {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .step-btn {
+      border: 1px solid transparent;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 7px;
+      text-align: left;
+      transition: all 0.15s;
+    }
+
+    .step-btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .step-btn.active {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+
+    .step-footer-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .step-indicator {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* ==================== FORMULAIRES ==================== */
+    .step-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .step-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .step-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin: 3px 0 0 0;
+    }
+
+    .form-section {
+      margin-bottom: 18px;
+    }
+
+    .form-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .section-label {
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--navy);
+    }
+
+    .section-label.burgundy {
+      color: var(--burgundy);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .col-span-2 {
+      grid-column: span 2;
+    }
+
+    @media (max-width: 640px) {
+      .col-span-2 {
+        grid-column: span 1;
+      }
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 4px;
+    }
+
+    .input, .textarea, .select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      font-size: 13.5px;
+      color: var(--text-main);
+      background: var(--white);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .input:focus, .textarea:focus, .select:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(27, 54, 93, 0.12);
+    }
+
+    .textarea {
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .box-soft {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .item-card {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .item-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .callout-info {
+      background: var(--navy-soft);
+      border-left: 4px solid var(--navy);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+    }
+
+    .callout-alert {
+      background: var(--burgundy-soft);
+      border-left: 4px solid var(--burgundy);
+      border-radius: 6px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      color: var(--burgundy);
+    }
+
+    .callout-ok {
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      color: var(--green-text);
+    }
+
+    /* ==================== TAGS / CERTIFICATIONS ==================== */
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .cert-btn {
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      background: var(--white);
+      color: var(--text-main);
+      transition: all 0.15s;
+    }
+
+    .cert-btn:hover {
+      background: #F1F5F9;
+    }
+
+    .cert-btn.active {
+      background: var(--burgundy);
+      color: var(--white);
+      border-color: var(--burgundy);
+    }
+
+    .custom-cert-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .custom-cert-remove {
+      border: none;
+      background: transparent;
+      color: #CBD5E1;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1;
+      padding: 0 2px;
+    }
+    .custom-cert-remove:hover { color: var(--white); }
+
+    .helper-chip {
+      border: 1px solid #C5D6EC;
+      background: var(--navy-soft);
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 5px;
+      transition: all 0.15s;
+    }
+    .helper-chip:hover {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    /* ==================== TABLEAUX ==================== */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      background: var(--white);
+    }
+
+    .data-table th {
+      background: var(--navy);
+      color: var(--white);
+      text-align: left;
+      padding: 8px;
+      font-family: Arial, sans-serif;
+      font-size: 11.5px;
+    }
+
+    .data-table td {
+      border-top: 1px solid var(--border);
+      padding: 6px;
+      vertical-align: middle;
+    }
+
+    .cell-input {
+      width: 100%;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      padding: 5px 6px;
+      font-size: 12px;
+      background: transparent;
+    }
+    .cell-input:focus {
+      outline: none;
+      border-color: var(--navy);
+      background: var(--white);
+    }
+
+    /* ==================== CHECKLIST ==================== */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--navy);
+      transition: width 0.25s ease;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: #F8FAFC;
+      font-size: 12.5px;
+      margin-bottom: 6px;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      accent-color: var(--navy);
+      flex-shrink: 0;
+    }
+
+    /* ==================== PANNEAU DROIT & APERÇU A4 ==================== */
+    .preview-toolbar {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .preview-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      background: var(--bg-page);
+      padding: 4px;
+      border-radius: 7px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 5px;
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .preview-stage {
+      background: #DCE3EC;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px;
+      max-height: 80vh;
+      overflow: auto;
+    }
+
+    .a4-sheet {
+      background: var(--white);
+      width: 100%;
+      max-width: 210mm;
+      min-height: 265mm;
+      margin: 0 auto;
+      padding: 14mm 15mm;
+      box-shadow: 0 6px 24px rgba(27, 54, 93, 0.14);
+      border: 1px solid #D1D9E6;
+      border-radius: 4px;
+      color: #1F2937;
+      font-size: 10pt;
+      line-height: 1.42;
+    }
+
+    /* ==================== MODALE & TOAST ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: var(--radius);
+      max-width: 440px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 70;
+      background: var(--navy);
+      color: var(--white);
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast.show {
+      display: flex;
+    }
+
+    .hidden-input {
+      display: none;
+    }
+
+    /* ==================== IMPRESSION A4 PROPRE ==================== */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #print-area, #print-area * {
+        visibility: visible;
+      }
+      #print-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+      }
+      .a4-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        padding: 10mm !important;
+        max-width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== BANDEAU SUPÉRIEUR ==================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge">MS</div>
+        <div>
+          <h1 class="brand-title">Atelier Candidature PFMP — Bac Pro Métiers de la Sécurité</h1>
+          <div class="brand-sub">Lycée François Arago • Villeneuve-Saint-Georges</div>
+        </div>
+      </div>
+
+      <div class="level-switcher" id="level-switcher">
+        <span class="level-label">Niveau :</span>
+        <button type="button" class="lvl-btn" data-level="2nde">Seconde (Découverte)</button>
+        <button type="button" class="lvl-btn" data-level="1re">Première (Consolidation)</button>
+        <button type="button" class="lvl-btn" data-level="tle">Terminale (Pré-pro)</button>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-burgundy" id="btn-load-example">✨ Charger un exemple</button>
+        <button type="button" class="btn btn-ghost-light" id="btn-export-json">💾 Sauvegarder (.json)</button>
+        <label class="btn btn-ghost-light">
+          📂 Charger (.json)
+          <input type="file" accept=".json" id="input-import-json" class="hidden-input" />
+        </label>
+        <button type="button" class="btn btn-ghost-light" id="btn-open-reset">🗑️ Réinitialiser</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== CONTENU 2 COLONNES ==================== -->
+  <main class="main-grid">
+    <!-- COLONNE GAUCHE : STEPPER + FORMULAIRE -->
+    <section class="panel-left">
+      <nav class="stepper" id="stepper-nav"></nav>
+
+      <div class="card" id="step-container"></div>
+
+      <div class="step-footer-nav">
+        <button type="button" class="btn btn-outline-gray" id="btn-prev-step">← Étape précédente</button>
+        <span class="step-indicator" id="step-indicator">Étape 1 / 6</span>
+        <button type="button" class="btn btn-navy" id="btn-next-step">Étape suivante →</button>
+      </div>
+    </section>
+
+    <!-- COLONNE DROITE : APERÇU A4 & EXPORTS -->
+    <section class="panel-right">
+      <div class="preview-toolbar">
+        <div class="preview-tabs" id="preview-tabs">
+          <button type="button" class="tab-btn" data-tab="cv">📄 Aperçu CV</button>
+          <button type="button" class="tab-btn" data-tab="lm">✉️ Aperçu Lettre</button>
+          <button type="button" class="tab-btn" data-tab="mail">📧 E-mail &amp; Relance</button>
+        </div>
+
+        <div class="chips-wrap">
+          <button type="button" class="btn btn-navy btn-sm" id="btn-copy-active">📋 Copier (Word / LibreOffice)</button>
+          <button type="button" class="btn btn-burgundy btn-sm" id="btn-pdf-active">📥 PDF</button>
+          <button type="button" class="btn btn-outline-navy btn-sm" id="btn-word-active">📘 Word (.doc)</button>
+        </div>
+      </div>
+
+      <div class="preview-stage">
+        <div id="print-area"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODALE RÉINITIALISATION ==================== -->
+  <div class="modal-backdrop" id="reset-modal">
+    <div class="modal-box">
+      <h3 class="font-heading" style="color:var(--burgundy); font-size:16px; margin-bottom:10px;">
+        Réinitialiser tout le dossier ?
+      </h3>
+      <p style="font-size:13.5px; color:var(--text-muted); margin:0 0 16px 0;">
+        Toutes vos saisies actuelles seront effacées. Pensez à cliquer sur <strong>Sauvegarder (.json)</strong> avant si vous souhaitez conserver une copie.
+      </p>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" class="btn btn-outline-gray" id="btn-cancel-reset">Annuler</button>
+        <button type="button" class="btn btn-burgundy" id="btn-confirm-reset">Oui, réinitialiser</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== NOTIFICATION TOAST ==================== -->
+  <div class="toast" id="toast-box">
+    <span id="toast-icon">✅</span>
+    <span id="toast-msg">Action effectuée</span>
+  </div>
+
+  <!-- ==================== SCRIPT APPLICATIF AUTONOME ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ============================================================
+         1. CONSTANTES & RÉFÉRENTIELS PÉDAGOGIQUES
+         ============================================================ */
+      const STORAGE_KEY = 'pfmp_ms_arago_v3';
+
+      const STEPS = [
+        { id: 1, short: '1. Identité & PFMP' },
+        { id: 2, short: '2. Mon CV' },
+        { id: 3, short: '3. Lettre (VOUS-MOI-NOUS)' },
+        { id: 4, short: '4. E-mail & Suivi' },
+        { id: 5, short: '5. Améliorer (1re/Tle)' },
+        { id: 6, short: '6. Auto-contrôle & Export' }
+      ];
+
+      // UNIQUEMENT les 4 certifications prédéfinies demandées
+      const PRESET_CERTS = ['PSC', 'SST', 'CARTE PRO', 'Permis B'];
+
+      const REFORMULATIONS = [
+        {
+          weak: "J'ai fait des rondes avec un agent",
+          pro: "Participation aux rondes de prévention, de sûreté et de vérification des issues de secours sous tutorat."
+        },
+        {
+          weak: "J'ai accueilli les gens à l'entrée",
+          pro: "Accueil des visiteurs, contrôle d'accès, délivrance de badges et filtrage selon les consignes du poste."
+        },
+        {
+          weak: "J'ai écrit dans le cahier de sécurité",
+          pro: "Initiation à la tenue de la main courante et à la rédaction de comptes rendus d'anomalies."
+        },
+        {
+          weak: "J'ai regardé les caméras",
+          pro: "Observation de la gestion d'un Poste Central de Sécurité (PCS), de la vidéoprotection et des procédures de levée de doute."
+        },
+        {
+          weak: "J'ai vérifié les extincteurs",
+          pro: "Vérification quotidienne de l'accessibilité des moyens de secours (extincteurs, RIA, BAES) et sensibilisation à l'évacuation."
+        }
+      ];
+
+      const SKILL_TAGS = {
+        savoirFaire: [
+          'Accueil physique et téléphonique',
+          'Bureautique (Word / Excel)',
+          'Rédaction de comptes rendus',
+          'Gestes de premiers secours',
+          'Transmissions radio (bases)'
+        ],
+        savoirEtre: [
+          'Ponctualité',
+          'Respect strict des consignes et de la hiérarchie',
+          'Discrétion et confidentialité',
+          'Maîtrise de soi',
+          "Esprit d'équipe"
+        ],
+        poleSurete: [
+          "Contrôle d'accès et filtrage",
+          'Rondes de prévention et levée de doute encadrée',
+          'Tenue de main courante',
+          "Gestion de l'accueil en situation tendue"
+        ],
+        poleIncendie: [
+          'Prévention en ERP',
+          'Vérification des moyens de secours',
+          'Alerte, guidage et évacuation',
+          'Prise en charge de victime (SST)'
+        ],
+        poleCadre: [
+          'Déontologie et confidentialité',
+          'Comptes rendus écrits et transmissions radio',
+          'Travail en équipe et chaîne hiérarchique'
+        ]
+      };
+
+      const LM_STARTERS = {
+        vous: [
+          "Votre structure assure quotidiennement l'accueil, la surveillance et la mise en sécurité d'un public nombreux, ce qui correspond pleinement au secteur que je souhaite découvrir.",
+          "Reconnue pour la qualité de ses dispositifs de sûreté et de prévention incendie, votre entreprise représente un terrain de formation idéal."
+        ],
+        moi: [
+          "Ma pratique sportive en club m'a appris la discipline, la ponctualité et le respect strict des règles.",
+          "Lors de mes précédentes immersions, j'ai développé mon sens du collectif et ma rigueur dans l'application des consignes."
+        ],
+        nous: [
+          "Je m'engage à faire preuve d'une présentation irréprochable, de discrétion et d'une implication constante tout au long de cette période.",
+          "Je reste à votre entière disposition pour un entretien afin de vous exposer ma motivation de vive voix."
+        ]
+      };
+
+      /* ============================================================
+         2. ÉTAT & NORMALISATION DÉFENSIVE
+         ============================================================ */
+      function uid() {
+        return 'id_' + Math.random().toString(36).slice(2, 10);
+      }
+
+      function todayFR() {
+        return new Date().toLocaleDateString('fr-FR');
+      }
+
+      function addDaysFR(days) {
+        const d = new Date();
+        d.setDate(d.getDate() + days);
+        return d.toLocaleDateString('fr-FR');
+      }
+
+      function createDefaultState() {
+        return {
+          level: '2nde',
+          currentStep: 1,
+          previewTab: 'cv',
+          student: {
+            firstName: '',
+            lastName: '',
+            address: '',
+            cityZip: '',
+            phone: '',
+            email: '',
+            mobility: 'Transports en commun',
+            school: 'Lycée François Arago, Villeneuve-Saint-Georges (94)',
+            pfmpStart: '',
+            pfmpEnd: '',
+            pfmpWeeks: '4',
+            photoDataUrl: ''
+          },
+          company: {
+            name: '',
+            type: 'Établissement Recevant du Public (ERP)',
+            recipient: "À l'attention du Responsable Sécurité",
+            address: '',
+            postBacProject: 'BTS Management Opérationnel de la Sécurité (MOS)'
+          },
+          cv: {
+            profile: '',
+            certifications: ['PSC'],
+            formations: [
+              {
+                id: uid(),
+                period: '2026 – 2027',
+                title: 'Seconde Bac Pro Métiers de la Sécurité',
+                details: "Lycée François Arago, Villeneuve-Saint-Georges — Accueil, contrôle d'accès, prévention incendie, secours à personne."
+              },
+              {
+                id: uid(),
+                period: '2026',
+                title: 'Diplôme National du Brevet (DNB)',
+                details: 'Collège [Nom], [Ville]'
+              }
+            ],
+            experiences: [
+              {
+                id: uid(),
+                period: 'Décembre 2025',
+                title: "Stage d'observation de 3e — Mairie de [Ville]",
+                details: "Accueil et orientation du public, observation du fonctionnement des services, respect des horaires et des consignes."
+              }
+            ],
+            savoirFaire: 'Accueil physique et téléphonique, bureautique (Word/Excel), prise de notes claire, gestes de premiers secours.',
+            savoirEtre: "Ponctualité, respect strict des consignes et de la hiérarchie, discrétion, maîtrise de soi, esprit d'équipe.",
+            poleSurete: "Contrôle d'accès et filtrage, rondes de prévention et levée de doute encadrée, tenue de main courante.",
+            poleIncendie: 'Prévention en ERP, vérification des moyens de secours, alerte, guidage et évacuation, prise en charge de victime (SST).',
+            poleCadre: 'Déontologie et confidentialité, comptes rendus écrits et transmissions radio, travail en équipe et respect de la chaîne hiérarchique.',
+            interests: "Sport : Judo en club depuis 4 ans (discipline, maîtrise de soi).\nEngagement citoyen : Participation aux cérémonies commémoratives."
+          },
+          lm: {
+            vous: '',
+            moi: '',
+            nous: ''
+          },
+          mail: {
+            subject: '',
+            body: '',
+            followup: '',
+            customEdited: false
+          },
+          tracker: [
+            {
+              id: uid(),
+              company: 'Ex. Sécurité Alpha',
+              contact: 'M. Dupont — 01 45 XX XX XX',
+              dateSent: todayFR(),
+              dateFollowup: addDaysFR(7),
+              result: 'En attente'
+            }
+          ],
+          analyzerText: '',
+          manualChecks: {
+            m4: false,
+            m5: false,
+            m6: false,
+            m7: false,
+            m8: false,
+            m9: false
+          }
+        };
+      }
+
+      function normalizeState(raw) {
+        const def = createDefaultState();
+        if (!raw || typeof raw !== 'object') return def;
+
+        const out = {
+          level: ['2nde', '1re', 'tle'].includes(raw.level) ? raw.level : def.level,
+          currentStep: (Number(raw.currentStep) >= 1 && Number(raw.currentStep) <= 6) ? Number(raw.currentStep) : 1,
+          previewTab: ['cv', 'lm', 'mail'].includes(raw.previewTab) ? raw.previewTab : 'cv',
+          student: Object.assign({}, def.student, (raw.student && typeof raw.student === 'object') ? raw.student : {}),
+          company: Object.assign({}, def.company, (raw.company && typeof raw.company === 'object') ? raw.company : {}),
+          cv: Object.assign({}, def.cv, (raw.cv && typeof raw.cv === 'object') ? raw.cv : {}),
+          lm: Object.assign({}, def.lm, (raw.lm && typeof raw.lm === 'object') ? raw.lm : {}),
+          mail: Object.assign({}, def.mail, (raw.mail && typeof raw.mail === 'object') ? raw.mail : {}),
+          tracker: Array.isArray(raw.tracker) ? raw.tracker.map(t => ({
+            id: t && t.id ? String(t.id) : uid(),
+            company: t && t.company ? String(t.company) : '',
+            contact: t && t.contact ? String(t.contact) : '',
+            dateSent: t && t.dateSent ? String(t.dateSent) : '',
+            dateFollowup: t && t.dateFollowup ? String(t.dateFollowup) : '',
+            result: t && t.result ? String(t.result) : ''
+          })) : def.tracker,
+          analyzerText: typeof raw.analyzerText === 'string' ? raw.analyzerText : '',
+          manualChecks: Object.assign({}, def.manualChecks, (raw.manualChecks && typeof raw.manualChecks === 'object') ? raw.manualChecks : {})
+        };
+
+        if (!Array.isArray(out.cv.certifications)) out.cv.certifications = def.cv.certifications;
+        if (!Array.isArray(out.cv.formations)) out.cv.formations = def.cv.formations;
+        if (!Array.isArray(out.cv.experiences)) out.cv.experiences = def.cv.experiences;
+
+        out.cv.formations = out.cv.formations.map(f => ({
+          id: f && f.id ? String(f.id) : uid(),
+          period: f && f.period ? String(f.period) : '',
+          title: f && f.title ? String(f.title) : '',
+          details: f && f.details ? String(f.details) : ''
+        }));
+
+        out.cv.experiences = out.cv.experiences.map(e => ({
+          id: e && e.id ? String(e.id) : uid(),
+          period: e && e.period ? String(e.period) : '',
+          title: e && e.title ? String(e.title) : '',
+          details: e && e.details ? String(e.details) : ''
+        }));
+
+        return out;
+      }
+
+      let state = createDefaultState();
+
+      /* ============================================================
+         3. UTILITAIRES TEXTE, VALIDATION & PERSISTANCE
+         ============================================================ */
+      function escapeHTML(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function stripAccents(str) {
+        return String(str || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-zA-Z0-9_-]/g, '_')
+          .replace(/_+/g, '_')
+          .replace(/^_|_$/g, '');
+      }
+
+      function getLevelLabel(lvl) {
+        if (lvl === '1re') return 'Première Bac Pro Métiers de la Sécurité';
+        if (lvl === 'tle') return 'Terminale Bac Pro Métiers de la Sécurité';
+        return 'Seconde Bac Pro Métiers de la Sécurité';
+      }
+
+      function getNormalizedFileName(prefix, ext) {
+        const nom = stripAccents((state.student.lastName || 'NOM').toUpperCase()) || 'NOM';
+        const prenom = stripAccents(state.student.firstName || 'Prenom') || 'Prenom';
+        return `${prefix}_${nom}_${prenom}_PFMP.${ext}`;
+      }
+
+      function validateProEmail(email) {
+        const val = String(email || '').trim();
+        if (!val) {
+          return { valid: false, msg: 'Saisissez une adresse e-mail professionnelle : prenom.nom@domaine.fr.' };
+        }
+        if (/\s/.test(val)) {
+          return { valid: false, msg: "L'adresse contient un espace : supprimez tous les espaces." };
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) {
+          return { valid: false, msg: "Format d'adresse e-mail invalide (vérifiez le @ et le domaine)." };
+        }
+        const local = val.split('@')[0].toLowerCase();
+        const badTokens = ['bg', 'boss', 'killer', 'swag', 'dark', 'lol', 'xx', 'du94', 'du77', 'du93', 'gamer', 'king', 'queen', 'psg', 'om'];
+        if (badTokens.some(t => local.includes(t))) {
+          return { valid: false, msg: 'Pseudonyme ou terme familier détecté ! Créez une adresse sobre : prenom.nom@domaine.fr.' };
+        }
+        return { valid: true, msg: 'Adresse e-mail professionnelle conforme.' };
+      }
+
+      let toastTimer = null;
+      function showToast(msg, icon) {
+        const box = document.getElementById('toast-box');
+        if (!box) return;
+        document.getElementById('toast-icon').textContent = icon || '✅';
+        document.getElementById('toast-msg').textContent = msg;
+        box.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => box.classList.remove('show'), 2800);
+      }
+
+      let saveTimer = null;
+      let previewTimer = null;
+
+      function saveStateNow() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          console.warn('Sauvegarde localStorage impossible :', e);
+        }
+      }
+
+      function scheduleSave() {
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(saveStateNow, 300);
+      }
+
+      function schedulePreviewUpdate() {
+        clearTimeout(previewTimer);
+        previewTimer = setTimeout(() => {
+          renderLivePreview();
+          updateTargetedBadges();
+        }, 120);
+      }
+
+      function loadStateSafe() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            state = normalizeState(JSON.parse(raw));
+          } else {
+            state = createDefaultState();
+          }
+        } catch (e) {
+          console.warn('Cache corrompu ignoré, réinitialisation propre :', e);
+          state = createDefaultState();
+        }
+        syncMailFromState(false);
+      }
+
+      /* ============================================================
+         4. GÉNÉRATEURS (MAIL, LETTRE, EXEMPLES PAR NIVEAU)
+         ============================================================ */
+      function syncMailFromState(force) {
+        if (state.mail.customEdited && !force) return;
+        const s = state.student;
+        const c = state.company;
+        const lvlLabel = getLevelLabel(state.level);
+        const fullName = `${s.firstName || '[Prénom]'} ${(s.lastName || '[NOM]').toUpperCase()}`.trim();
+        const datesStr = (s.pfmpStart && s.pfmpEnd) ? `du ${s.pfmpStart} au ${s.pfmpEnd}` : 'du [Date début] au [Date fin]';
+        const certIntro = (state.level === 'tle' && state.cv.certifications.length)
+          ? `, titulaire de (${state.cv.certifications.join(', ')})`
+          : '';
+
+        state.mail.subject = `Candidature PFMP – ${fullName} – ${lvlLabel} (${datesStr})`;
+        state.mail.body = [
+          'Madame, Monsieur,',
+          '',
+          `Élève en ${lvlLabel} au ${s.school || 'Lycée François Arago'}${certIntro}, je recherche une période de formation en milieu professionnel de ${s.pfmpWeeks || '[X]'} semaines, ${datesStr}.`,
+          '',
+          `Très intéressé par les missions assurées par ${c.name || "[Nom de l'entreprise / structure]"}, je vous transmets en pièces jointes mon curriculum vitae ainsi que ma lettre de motivation.`,
+          '',
+          'Je me tiens à votre entière disposition pour un entretien ou un échange téléphonique à votre convenance.',
+          '',
+          "Je vous remercie par avance pour l'attention portée à ma candidature et vous prie d'agréer, Madame, Monsieur, mes salutations distinguées.",
+          '',
+          fullName,
+          `${lvlLabel} — ${s.school || 'Lycée François Arago'}`,
+          `Tél. : ${s.phone || '06 XX XX XX XX'}`
+        ].join('\n');
+
+        state.mail.followup = [
+          'Madame, Monsieur,',
+          '',
+          `Je me permets de revenir vers vous suite à ma candidature transmise le [Date d'envoi] pour une PFMP ${datesStr} dans le cadre de ma ${lvlLabel}.`,
+          '',
+          "Toujours très motivé à l'idée de rejoindre votre équipe, je reste disponible pour convenir d'un échange téléphonique ou d'un entretien.",
+          '',
+          'Bien cordialement,',
+          `${fullName} — ${s.phone || '06 XX XX XX XX'}`
+        ].join('\n');
+      }
+
+      function generateLMDraft(updateDOM) {
+        const s = state.student;
+        const c = state.company;
+        const lvlLabel = getLevelLabel(state.level);
+        const datesStr = (s.pfmpStart && s.pfmpEnd) ? `du ${s.pfmpStart} au ${s.pfmpEnd}` : 'du [Date début] au [Date fin]';
+        const typeDesc = c.type ? ` (${c.type})` : '';
+
+        state.lm.vous = `Actuellement élève en classe de ${lvlLabel} au ${s.school || 'Lycée François Arago'}, je suis à la recherche d'une période de formation en milieu professionnel (PFMP) de ${s.pfmpWeeks || '[X]'} semaines, ${datesStr}. Votre structure${typeDesc} assure quotidiennement des missions de prévention, d'accueil et de sécurité qui correspondent pleinement au domaine dans lequel je souhaite m'investir.`;
+
+        if (state.level === '2nde') {
+          state.lm.moi = "Engagé dans cette filière par intérêt pour la prévention et le service aux personnes, j'acquiers actuellement les bases de la sûreté, de la sécurité incendie et du secourisme. Sérieux, ponctuel et attaché au respect des consignes, j'ai développé mon sens du collectif et ma discipline grâce à mes engagements sportifs et à mon stage d'observation de troisième.";
+          state.lm.nous = "Rejoindre votre équipe pour cette première immersion me permettrait d'observer concrètement vos procédures quotidiennes et de contribuer, à mon niveau, au bon déroulement des missions sous l'encadrement de votre tuteur. Je m'engage à faire preuve d'une présentation irréprochable, de discrétion et d'une implication constante.";
+        } else if (state.level === '1re') {
+          const certs = state.cv.certifications.length ? ` Titulaire de (${state.cv.certifications.join(', ')}),` : '';
+          state.lm.moi = `Fort de mes premières PFMP réalisées en Seconde, j'ai déjà pu participer au contrôle d'accès, aux rondes de prévention et à l'observation des procédures de sécurité.${certs} je souhaite désormais consolider mes acquis techniques et gagner en rigueur sur le terrain.`;
+          state.lm.nous = "Intégrer votre équipe me permettrait de monter en autonomie encadrée sur le poste de sécurité et d'approfondir ma maîtrise de la réglementation. Sérieux, ponctuel et respectueux de la confidentialité, je reste à votre entière disposition pour convenir d'un entretien.";
+        } else {
+          const certs = state.cv.certifications.length ? `Titulaire de (${state.cv.certifications.join(', ')})` : 'Formé aux exigences du secteur';
+          const proj = c.postBacProject || 'un BTS Management Opérationnel de la Sécurité (MOS)';
+          state.lm.moi = `${certs} et fort de plusieurs immersions réussies en milieu professionnel, je maîtrise les fondamentaux du contrôle d'accès, des rondes de prévention, de la vérification des moyens de secours et de la tenue de main courante.`;
+          state.lm.nous = `Dans la perspective de mon projet professionnel (${proj}), cette dernière PFMP constitue une étape décisive. Opérationnel en appui d'équipe dès la première semaine dans le respect strict des consignes, je reste à votre entière disposition pour un entretien.`;
+        }
+
+        saveStateNow();
+        if (updateDOM) {
+          const elV = document.getElementById('lm-vous');
+          const elM = document.getElementById('lm-moi');
+          const elN = document.getElementById('lm-nous');
+          if (elV) elV.value = state.lm.vous;
+          if (elM) elM.value = state.lm.moi;
+          if (elN) elN.value = state.lm.nous;
+          renderLivePreview();
+          showToast('Brouillon VOUS–MOI–NOUS généré !', '📝');
+        }
+      }
+
+      function loadExampleForLevel() {
+        const lvl = state.level;
+        state.student = {
+          firstName: 'Lucas',
+          lastName: 'Martin',
+          address: '12 rue des Lilas',
+          cityZip: '94190 Villeneuve-Saint-Georges',
+          phone: '06 12 34 56 78',
+          email: 'lucas.martin@email.fr',
+          mobility: lvl === 'tle' ? 'Permis B & Transports en commun' : 'Transports en commun (RER D)',
+          school: 'Lycée François Arago, Villeneuve-Saint-Georges (94)',
+          pfmpStart: '18/05/2026',
+          pfmpEnd: '12/06/2026',
+          pfmpWeeks: lvl === '2nde' ? '4' : '6',
+          photoDataUrl: state.student.photoDataUrl || ''
+        };
+
+        if (lvl === '2nde') {
+          state.cv.profile = "Élève motivé en Seconde Bac Pro Métiers de la Sécurité, sérieux, ponctuel et respectueux des consignes. Je souhaite découvrir le fonctionnement d'une équipe sur le terrain et m'investir avec rigueur.";
+          state.cv.certifications = ['PSC'];
+          state.cv.formations = [
+            { id: uid(), period: '2025 – 2026', title: 'Seconde Bac Pro Métiers de la Sécurité', details: "Lycée François Arago, Villeneuve-Saint-Georges (94) — Accueil, contrôle d'accès, prévention incendie, secourisme." },
+            { id: uid(), period: '2025', title: 'Diplôme National du Brevet (DNB)', details: 'Collège Pierre Brossolette, Villeneuve-Saint-Georges — Mention Assez Bien' }
+          ];
+          state.cv.experiences = [
+            { id: uid(), period: 'Décembre 2024', title: "Stage d'observation de 3e — Mairie de Villeneuve-Saint-Georges", details: "Accueil et orientation du public, observation du fonctionnement des services municipaux, respect des horaires et des consignes." },
+            { id: uid(), period: '2024 – 2025', title: 'Délégué de classe — Collège Pierre Brossolette', details: "Transmission d'informations, représentation des élèves et travail en équipe." }
+          ];
+          state.company = {
+            name: 'Centre Commercial Belle Épine — Service Sécurité',
+            type: 'Établissement Recevant du Public (ERP)',
+            recipient: "À l'attention du Responsable Sécurité",
+            address: 'Avenue du Luxembourg, 94320 Thiais',
+            postBacProject: ''
+          };
+        } else if (lvl === '1re') {
+          state.cv.profile = "Élève en Première Bac Pro Métiers de la Sécurité, titulaire du SST et fort de mes premières PFMP. Rigoureux et réactif, je souhaite consolider ma pratique du contrôle d'accès et de la prévention incendie.";
+          state.cv.certifications = ['PSC', 'SST'];
+          state.cv.formations = [
+            { id: uid(), period: '2025 – 2026', title: 'Première Bac Pro Métiers de la Sécurité', details: 'Lycée François Arago, Villeneuve-Saint-Georges (94) — Sûreté-malveillance, sécurité incendie ERP, secourisme (SST).' },
+            { id: uid(), period: '2024 – 2025', title: 'Seconde Bac Pro Métiers de la Sécurité', details: 'Lycée François Arago — Acquisition des fondamentaux professionnels.' }
+          ];
+          state.cv.experiences = [
+            { id: uid(), period: 'Mai – Juin 2025', title: 'PFMP Sécurité ERP (4 semaines) — Centre Commercial Belle Épine (94)', details: "Participation aux rondes de prévention et à la vérification des issues de secours sous tutorat. Accueil des visiteurs et contrôle d'accès." },
+            { id: uid(), period: 'Février 2025', title: 'PFMP Sûreté & Accueil (2 semaines) — Police Municipale de Créteil (94)', details: "Observation des missions de proximité, accueil des administrés et initiation à la rédaction de comptes rendus." }
+          ];
+          state.company = {
+            name: 'Sécuritas France — Site Tertiaire Orly',
+            type: 'Entreprise de Sécurité Privée',
+            recipient: "À l'attention du Chef de Site",
+            address: '10 rue du Commerce, 94310 Orly',
+            postBacProject: ''
+          };
+        } else {
+          state.cv.profile = "Élève en Terminale Bac Pro Métiers de la Sécurité, titulaire du SST et du Permis B. Opérationnel en appui d'équipe pour ma dernière PFMP avant mon entrée en BTS MOS / demande de carte pro CNAPS.";
+          state.cv.certifications = ['PSC', 'SST', 'Permis B', 'SSIAP 1 (en cours)'];
+          state.cv.formations = [
+            { id: uid(), period: '2025 – 2026', title: 'Terminale Bac Pro Métiers de la Sécurité', details: 'Lycée François Arago, Villeneuve-Saint-Georges (94) — Préparation examen Bac Pro, BTS MOS & carte pro CNAPS.' }
+          ];
+          state.cv.experiences = [
+            { id: uid(), period: 'Nov. – Déc. 2025', title: 'PFMP Sécurité Incendie (6 semaines — ERP 1re cat.) — Hôpital Intercommunal de Créteil', details: "Vérification quotidienne des moyens de secours (extincteurs, RIA, BAES), rondes techniques, observation de la gestion du PCS et tenue de main courante." },
+            { id: uid(), period: 'Mai – Juin 2025', title: 'PFMP Sûreté & Filtrage (4 semaines) — Centre Commercial Belle Épine (94)', details: "Accueil et filtrage selon les consignes du poste, participation aux levées de doute encadrées et comptes rendus d'anomalies." }
+          ];
+          state.company = {
+            name: 'ONET Sécurité — Site Aéroportuaire Orly',
+            type: 'Site sensible / Infrastructure à forte fréquentation',
+            recipient: "À l'attention du Responsable d'Exploitation",
+            address: 'Zone Aéroportuaire, 94390 Orly',
+            postBacProject: 'BTS Management Opérationnel de la Sécurité (MOS) / Carte pro CNAPS'
+          };
+        }
+
+        state.mail.customEdited = false;
+        generateLMDraft(false);
+        syncMailFromState(true);
+        saveStateNow();
+        renderAll();
+        showToast(`Exemple niveau ${lvl.toUpperCase()} chargé !`, '✨');
+      }
+
+      /* ============================================================
+         5. RENDU DES DOCUMENTS A4 (CV, LETTRE, MAIL)
+         ============================================================ */
+      function buildCVHTML(forExport) {
+        const s = state.student;
+        const cv = state.cv;
+        const fullName = `${s.firstName || 'PRÉNOM'} ${(s.lastName || 'NOM').toUpperCase()}`.trim();
+        const datesStr = (s.pfmpStart && s.pfmpEnd) ? `du ${s.pfmpStart} au ${s.pfmpEnd}` : 'du [Date début] au [Date fin]';
+        const lvlLabel = getLevelLabel(state.level).toUpperCase();
+        const certBanner = (state.level === 'tle' && cv.certifications.length)
+          ? ` — ${cv.certifications.join(' / ')}`
+          : '';
+
+        const secTitle = (txt) => `
+          <div style="font-family:Arial,sans-serif; font-size:10.5pt; font-weight:bold; color:#1B365D; border-bottom:1.5px solid #1B365D; padding-bottom:2px; margin-top:11px; margin-bottom:6px; text-transform:uppercase; letter-spacing:0.4px;">
+            ${txt}
+          </div>`;
+
+        const expBlock = `
+          ${secTitle(state.level === '2nde' ? 'Expériences &amp; Engagements' : 'Expériences Professionnelles (PFMP)')}
+          ${cv.experiences.map(e => `
+            <div style="margin-bottom:6px;">
+              <div style="display:flex; justify-content:space-between; gap:8px;">
+                <strong style="color:#111827;">${escapeHTML(e.title || 'Intitulé')}</strong>
+                <span style="color:#7A1C24; font-weight:bold; font-size:9pt; white-space:nowrap;">${escapeHTML(e.period)}</span>
+              </div>
+              ${e.details ? `<div style="font-size:9.5pt; margin-top:2px; color:#374151;">${escapeHTML(e.details)}</div>` : ''}
+            </div>
+          `).join('')}
+        `;
+
+        const formBlock = `
+          ${secTitle('Formation &amp; Certifications')}
+          ${cv.formations.map(f => `
+            <div style="margin-bottom:5px;">
+              <div style="display:flex; justify-content:space-between; gap:8px;">
+                <strong style="color:#111827;">${escapeHTML(f.title)}</strong>
+                <span style="color:#1B365D; font-weight:bold; font-size:9pt; white-space:nowrap;">${escapeHTML(f.period)}</span>
+              </div>
+              ${f.details ? `<div style="font-size:9.3pt; color:#4B5563;">${escapeHTML(f.details)}</div>` : ''}
+            </div>
+          `).join('')}
+          ${cv.certifications.length ? `
+            <div style="margin-top:5px; font-size:9.4pt;">
+              <strong style="color:#7A1C24;">Certifications :</strong> ${escapeHTML(cv.certifications.join(' • '))}
+            </div>
+          ` : ''}
+        `;
+
+        const compBlock = state.level === 'tle' ? `
+          ${secTitle('Compétences Opérationnelles')}
+          <table style="width:100%; border-collapse:collapse; font-size:9pt; margin-top:4px;">
+            <tr>
+              <td style="width:33%; vertical-align:top; padding:5px 6px; border:1px solid #CBD5E1; background:#F8FAFC;">
+                <div style="font-weight:bold; color:#1B365D; margin-bottom:3px;">Sûreté &amp; Prévention</div>
+                <div>${escapeHTML(cv.poleSurete)}</div>
+              </td>
+              <td style="width:33%; vertical-align:top; padding:5px 6px; border:1px solid #CBD5E1; background:#F8FAFC;">
+                <div style="font-weight:bold; color:#7A1C24; margin-bottom:3px;">Sécurité Incendie &amp; Secours</div>
+                <div>${escapeHTML(cv.poleIncendie)}</div>
+              </td>
+              <td style="width:33%; vertical-align:top; padding:5px 6px; border:1px solid #CBD5E1; background:#F8FAFC;">
+                <div style="font-weight:bold; color:#1B365D; margin-bottom:3px;">Cadre Professionnel</div>
+                <div>${escapeHTML(cv.poleCadre)}</div>
+              </td>
+            </tr>
+          </table>
+        ` : `
+          ${secTitle('Compétences &amp; Savoir-être')}
+          <div style="font-size:9.5pt; margin-bottom:3px;"><strong style="color:#1B365D;">Savoir-faire :</strong> ${escapeHTML(cv.savoirFaire)}</div>
+          <div style="font-size:9.5pt;"><strong style="color:#7A1C24;">Savoir-être :</strong> ${escapeHTML(cv.savoirEtre)}</div>
+        `;
+
+        return `
+          <div class="${forExport ? '' : 'a4-sheet'}" style="${forExport ? 'font-family:Calibri,Arial,sans-serif; color:#1F2937; font-size:10pt; line-height:1.4;' : ''}">
+            <div style="border-bottom:3px solid #1B365D; padding-bottom:8px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; gap:12px;">
+              <div style="flex:1;">
+                <div style="font-family:Arial,sans-serif; font-size:18pt; font-weight:bold; color:#1B365D; letter-spacing:0.3px;">${escapeHTML(fullName)}</div>
+                <div style="font-size:9.5pt; color:#374151; margin-top:2px;">
+                  ${escapeHTML(s.cityZip || '[Code postal Ville]')} &nbsp;|&nbsp; ${escapeHTML(s.phone || '06 XX XX XX XX')} &nbsp;|&nbsp; ${escapeHTML(s.email || 'prenom.nom@email.fr')}
+                </div>
+                ${s.mobility ? `<div style="font-size:8.8pt; color:#6B7280; margin-top:2px;">Mobilité : ${escapeHTML(s.mobility)}</div>` : ''}
+              </div>
+              ${s.photoDataUrl ? `<img src="${s.photoDataUrl}" alt="Photo" style="width:24mm; height:30mm; object-fit:cover; border-radius:4px; border:1.5px solid #1B365D;" />` : ''}
+            </div>
+
+            <div style="background:#EEF3F9; border-left:4px solid #7A1C24; padding:7px 10px; margin-bottom:8px;">
+              <div style="font-family:Arial,sans-serif; font-size:10.5pt; font-weight:bold; color:#1B365D;">
+                RECHERCHE DE PFMP — ${escapeHTML(lvlLabel)}${escapeHTML(certBanner)}
+              </div>
+              <div style="font-size:9pt; color:#7A1C24; font-weight:bold; margin-top:2px;">
+                Période : ${escapeHTML(datesStr)} (${escapeHTML(s.pfmpWeeks || '4')} semaines) — Convention fournie par le lycée
+              </div>
+            </div>
+
+            ${cv.profile ? `<div style="font-size:9.5pt; font-style:italic; color:#374151; margin-bottom:6px;">${escapeHTML(cv.profile)}</div>` : ''}
+
+            ${state.level === '2nde' ? (formBlock + expBlock) : (expBlock + formBlock)}
+            ${compBlock}
+
+            ${cv.interests ? `
+              ${secTitle("Centres d'intérêt &amp; Engagements")}
+              <div style="font-size:9.5pt; white-space:pre-line;">${escapeHTML(cv.interests)}</div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      function buildLMHTML(forExport) {
+        const s = state.student;
+        const c = state.company;
+        const lm = state.lm;
+        const fullName = `${s.firstName || 'Prénom'} ${(s.lastName || 'NOM').toUpperCase()}`.trim();
+        const datesStr = (s.pfmpStart && s.pfmpEnd) ? `du ${s.pfmpStart} au ${s.pfmpEnd}` : 'du [Date début] au [Date fin]';
+        const city = (s.cityZip || 'Villeneuve-Saint-Georges').replace(/^\d{5}\s*/, '');
+
+        return `
+          <div class="${forExport ? '' : 'a4-sheet'}" style="${forExport ? 'font-family:Calibri,Arial,sans-serif; color:#1F2937; font-size:10.5pt; line-height:1.48;' : 'font-size:10.5pt; line-height:1.48;'}">
+            <div style="font-size:10pt; margin-bottom:14px;">
+              <div style="font-family:Arial,sans-serif; font-weight:bold; color:#1B365D; font-size:11pt;">${escapeHTML(fullName)}</div>
+              <div>${escapeHTML(s.address || '[Adresse postale]')}</div>
+              <div>${escapeHTML(s.cityZip || '[Code postal Ville]')}</div>
+              <div>${escapeHTML(s.phone || '06 XX XX XX XX')}</div>
+              <div>${escapeHTML(s.email || 'prenom.nom@email.fr')}</div>
+            </div>
+
+            <div style="margin-left:50%; font-size:10pt; margin-bottom:16px;">
+              <div style="font-weight:bold; color:#1B365D;">${escapeHTML(c.recipient || "À l'attention du Responsable Sécurité")}</div>
+              <div style="font-weight:bold;">${escapeHTML(c.name || "[Nom de l'entreprise ou structure]")}</div>
+              <div style="white-space:pre-line;">${escapeHTML(c.address || '[Adresse complète]')}</div>
+            </div>
+
+            <div style="text-align:right; font-size:10pt; margin-bottom:18px;">
+              Fait à ${escapeHTML(city)}, le ${todayFR()}
+            </div>
+
+            <div style="font-family:Arial,sans-serif; font-weight:bold; color:#1B365D; border-bottom:1.5px solid #7A1C24; padding-bottom:4px; margin-bottom:18px; font-size:10.5pt;">
+              Objet : Candidature à une PFMP (${escapeHTML(getLevelLabel(state.level))}) — ${escapeHTML(datesStr)}
+            </div>
+
+            <p style="margin:0 0 12px 0;">Madame, Monsieur,</p>
+
+            <p style="margin:0 0 12px 0; text-align:justify;">
+              ${escapeHTML(lm.vous || "[Bloc VOUS : présentez votre classe, vos dates de PFMP et votre intérêt pour cette structure.]")}
+            </p>
+
+            <p style="margin:0 0 12px 0; text-align:justify;">
+              ${escapeHTML(lm.moi || "[Bloc MOI : présentez vos qualités appuyées sur un fait concret, votre stage de 3e ou vos PFMP précédentes.]")}
+            </p>
+
+            <p style="margin:0 0 14px 0; text-align:justify;">
+              ${escapeHTML(lm.nous || "[Bloc NOUS : expliquez vos engagements pendant la PFMP et proposez un entretien.]")}
+            </p>
+
+            <p style="margin:0 0 26px 0; text-align:justify;">
+              Dans l'attente de votre réponse, je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.
+            </p>
+
+            <div style="text-align:right; font-family:Arial,sans-serif; font-weight:bold; color:#1B365D;">
+              ${escapeHTML(fullName)}
+            </div>
+          </div>
+        `;
+      }
+
+      function buildMailPreviewHTML() {
+        const cvFile = getNormalizedFileName('CV', 'pdf');
+        const lmFile = getNormalizedFileName('LM', 'pdf');
+        return `
+          <div class="card" style="box-shadow:none;">
+            <div style="border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:12px;">
+              <div class="section-label burgundy" style="margin-bottom:6px;">Aperçu de l'e-mail d'envoi</div>
+              <div style="font-size:12.5px; color:var(--text-muted);"><strong>De :</strong> ${escapeHTML(state.student.email || 'prenom.nom@email.fr')}</div>
+              <div style="font-size:13px; margin-top:3px;"><strong>Objet :</strong> <span style="color:var(--navy); font-weight:700;">${escapeHTML(state.mail.subject)}</span></div>
+              <div class="chips-wrap" style="margin-top:8px;">
+                <span class="helper-chip">📎 ${escapeHTML(cvFile)}</span>
+                <span class="helper-chip">📎 ${escapeHTML(lmFile)}</span>
+              </div>
+            </div>
+            <div style="white-space:pre-line; font-size:13px; line-height:1.5; margin-bottom:16px;">${escapeHTML(state.mail.body)}</div>
+
+            <div style="border-top:1px solid var(--border); padding-top:12px;">
+              <div class="section-label burgundy" style="margin-bottom:6px;">Aperçu de la relance à J+7</div>
+              <div class="box-soft" style="white-space:pre-line; font-size:12.5px;">${escapeHTML(state.mail.followup)}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      /* ============================================================
+         6. ANALYSEUR & AUTO-CONTRÔLE 10 POINTS
+         ============================================================ */
+      function renderAnalyzerResultsHTML() {
+        const txt = String(state.analyzerText || '').trim();
+        if (!txt) {
+          return '<div style="font-size:12px; color:var(--text-muted); font-style:italic;">Collez un extrait ci-dessus pour lancer l\'analyse automatique.</div>';
+        }
+        const findings = [];
+        if (/curriculum\s+vitae/i.test(txt)) {
+          findings.push({ issue: 'Titre « Curriculum Vitae »', advice: 'Remplacez-le par « Recherche de PFMP — Bac Pro Métiers de la Sécurité » + dates.' });
+        }
+        if (/j['’]ai\s+fait(\s+des\s+rondes)?/i.test(txt)) {
+          findings.push({ issue: 'Formulation scolaire « j\'ai fait »', advice: 'Utilisez un verbe d\'action : « Participation aux rondes de prévention et de vérification des issues de secours ».' });
+        }
+        if (/accueilli\s+les\s+gens/i.test(txt)) {
+          findings.push({ issue: 'Formulation familière « accueilli les gens »', advice: 'Remplacez par : « Accueil des visiteurs, contrôle d\'accès et filtrage selon les consignes du poste ».' });
+        }
+        if (/cahier\s+de\s+s[ée]curit[ée]/i.test(txt)) {
+          findings.push({ issue: 'Terme imprécis « cahier de sécurité »', advice: 'Utilisez le vocabulaire métier : « tenue de la main courante ».' });
+        }
+        if (/j['’]ai\s+regard[ée]/i.test(txt)) {
+          findings.push({ issue: 'Formulation passive « j\'ai regardé »', advice: 'Remplacez par : « Observation de la gestion du PCS et des procédures de levée de doute ».' });
+        }
+        if (/dynamique\s+et\s+motiv[ée]|motiv[ée]\s+et\s+dynamique/i.test(txt)) {
+          findings.push({ issue: 'Formule bateau « dynamique et motivé »', advice: 'Privilégiez des qualités sécurité : ponctualité, discrétion, respect des consignes, maîtrise de soi.' });
+        }
+        if (state.level === 'tle' && /stage\s+de\s+(3[eè]|troisi[eè]me)/i.test(txt)) {
+          findings.push({ issue: 'Stage de 3e conservé en Terminale', advice: 'En Terminale, retirez le stage de 3e pour mettre en avant vos PFMP et vos certifications.' });
+        }
+
+        if (!findings.length) {
+          return '<div class="callout-ok">✅ Aucune formulation scolaire faible détectée dans cet extrait !</div>';
+        }
+        return findings.map(f => `
+          <div class="callout-alert" style="margin-bottom:6px;">
+            <strong>⚠️ ${escapeHTML(f.issue)} :</strong> ${escapeHTML(f.advice)}
+          </div>
+        `).join('');
+      }
+
+      function computeChecklist10() {
+        const emailOk = validateProEmail(state.student.email).valid;
+        const companyOk = Boolean(state.company.name.trim());
+        const datesOk = Boolean(state.student.pfmpStart.trim() && state.student.pfmpEnd.trim());
+        const trackerOk = state.tracker.some(t => t.company.trim() && !t.company.startsWith('Ex.'));
+        const mc = state.manualChecks;
+
+        return [
+          { auto: true, done: emailOk, text: 'Mon adresse e-mail est professionnelle (prenom.nom@...).' },
+          { auto: true, done: companyOk, text: "Le nom de l'entreprise est bien renseigné pour la lettre et le mail." },
+          { auto: true, done: datesOk, text: 'Les dates exactes de la PFMP figurent sur le CV, la lettre et le mail.' },
+          { auto: false, key: 'm4', done: !!mc.m4, text: 'Mon CV et ma lettre de motivation tiennent chacun sur une seule page.' },
+          { auto: false, key: 'm5', done: !!mc.m5, text: 'Mes deux fichiers sont exportés en PDF et nommés CV_NOM_Prenom_PFMP.pdf / LM_NOM_Prenom_PFMP.pdf.' },
+          { auto: false, key: 'm6', done: !!mc.m6, text: "Les deux pièces jointes sont bien attachées à l'e-mail avant l'envoi." },
+          { auto: false, key: 'm7', done: !!mc.m7, text: "L'orthographe, les accords et la ponctuation ont été vérifiés et relus." },
+          { auto: false, key: 'm8', done: !!mc.m8, text: 'Mon numéro de téléphone est exact et ma messagerie vocale est professionnelle.' },
+          { auto: false, key: 'm9', done: !!mc.m9, text: 'La mise en page est sobre, alignée et aérée.' },
+          { auto: true, done: trackerOk, text: 'Ma candidature est inscrite dans le tableau de suivi (relance J+7).' }
+        ];
+      }
+
+      /* ============================================================
+         7. RENDU DES 6 ÉTAPES (FORMULAIRE GAUCHE)
+         ============================================================ */
+      function renderCertificationsHTML() {
+        const certs = state.cv.certifications || [];
+        const customCerts = certs.filter(c => !PRESET_CERTS.includes(c));
+        return `
+          <div class="chips-wrap">
+            ${PRESET_CERTS.map(cert => {
+              const active = certs.includes(cert);
+              return `<button type="button" class="cert-btn ${active ? 'active' : ''}" data-action="toggle-cert" data-cert="${escapeHTML(cert)}">${active ? '✓ ' : '+ '}${escapeHTML(cert)}</button>`;
+            }).join('')}
+          </div>
+          ${customCerts.length ? `
+            <div class="chips-wrap" style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border);">
+              <span style="font-size:11.5px; font-weight:700; color:var(--text-muted);">Ajoutées :</span>
+              ${customCerts.map(cert => `
+                <span class="custom-cert-badge">
+                  ${escapeHTML(cert)}
+                  <button type="button" class="custom-cert-remove" data-action="remove-cert" data-cert="${escapeHTML(cert)}" title="Retirer">×</button>
+                </span>
+              `).join('')}
+            </div>
+          ` : ''}
+        `;
+      }
+
+      function renderStep1() {
+        const s = state.student;
+        const c = state.company;
+        const emailChk = validateProEmail(s.email);
+        const fullName = `${s.firstName || '[Prénom]'} ${(s.lastName || '[NOM]').toUpperCase()}`.trim();
+
+        return `
+          <div class="step-header">
+            <div>
+              <h2 class="step-title">Étape 1 — Identité, PFMP &amp; Prérequis</h2>
+              <p class="step-desc">Ces informations pré-remplissent automatiquement votre CV, votre lettre et votre e-mail.</p>
+            </div>
+          </div>
+
+          <div class="form-section grid-2">
+            <div>
+              <label class="field-label">Prénom *</label>
+              <input class="input" type="text" data-bind="student.firstName" value="${escapeHTML(s.firstName)}" placeholder="Ex. Lucas" />
+            </div>
+            <div>
+              <label class="field-label">NOM *</label>
+              <input class="input" type="text" data-bind="student.lastName" value="${escapeHTML(s.lastName)}" placeholder="Ex. MARTIN" />
+            </div>
+            <div class="col-span-2">
+              <label class="field-label">Adresse postale (pour la lettre)</label>
+              <input class="input" type="text" data-bind="student.address" value="${escapeHTML(s.address)}" placeholder="Ex. 12 rue des Lilas" />
+            </div>
+            <div>
+              <label class="field-label">Code postal &amp; Ville *</label>
+              <input class="input" type="text" data-bind="student.cityZip" value="${escapeHTML(s.cityZip)}" placeholder="94190 Villeneuve-Saint-Georges" />
+            </div>
+            <div>
+              <label class="field-label">Téléphone *</label>
+              <input class="input" type="tel" data-bind="student.phone" value="${escapeHTML(s.phone)}" placeholder="06 XX XX XX XX" />
+            </div>
+            <div class="col-span-2">
+              <label class="field-label">Adresse e-mail professionnelle *</label>
+              <input class="input" type="email" data-bind="student.email" value="${escapeHTML(s.email)}" placeholder="prenom.nom@email.fr" />
+              <div id="email-validator-badge" class="${emailChk.valid ? 'callout-ok' : 'callout-alert'}" style="margin-top:6px;">
+                ${emailChk.valid ? '✅' : '⚠️'} ${escapeHTML(emailChk.msg)}
+              </div>
+            </div>
+            <div>
+              <label class="field-label">Mobilité</label>
+              <input class="input" type="text" data-bind="student.mobility" value="${escapeHTML(s.mobility)}" placeholder="Transports en commun, Permis B..." />
+            </div>
+            <div>
+              <label class="field-label">Établissement</label>
+              <input class="input" type="text" data-bind="student.school" value="${escapeHTML(s.school)}" />
+            </div>
+          </div>
+
+          <div class="form-section box-soft">
+            <div class="section-label" style="margin-bottom:8px;">📅 Dates de la PFMP</div>
+            <div class="grid-3">
+              <div>
+                <label class="field-label">Date de début</label>
+                <input class="input" type="text" data-bind="student.pfmpStart" value="${escapeHTML(s.pfmpStart)}" placeholder="JJ/MM/AAAA" />
+              </div>
+              <div>
+                <label class="field-label">Date de fin</label>
+                <input class="input" type="text" data-bind="student.pfmpEnd" value="${escapeHTML(s.pfmpEnd)}" placeholder="JJ/MM/AAAA" />
+              </div>
+              <div>
+                <label class="field-label">Durée (semaines)</label>
+                <input class="input" type="text" data-bind="student.pfmpWeeks" value="${escapeHTML(s.pfmpWeeks)}" placeholder="Ex. 4" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section box-soft">
+            <div class="section-label" style="margin-bottom:8px;">🏢 Entreprise / Structure visée</div>
+            <div class="grid-2">
+              <div>
+                <label class="field-label">Nom de la structure</label>
+                <input class="input" type="text" data-bind="company.name" value="${escapeHTML(c.name)}" placeholder="Ex. Centre Commercial Belle Épine" />
+              </div>
+              <div>
+                <label class="field-label">Type de structure</label>
+                <input class="input" type="text" data-bind="company.type" value="${escapeHTML(c.type)}" placeholder="ERP, Sécurité privée, Police Municipale..." />
+              </div>
+              <div>
+                <label class="field-label">Destinataire</label>
+                <input class="input" type="text" data-bind="company.recipient" value="${escapeHTML(c.recipient)}" placeholder="À l'attention du Responsable Sécurité" />
+              </div>
+              <div>
+                <label class="field-label">Adresse de l'entreprise</label>
+                <input class="input" type="text" data-bind="company.address" value="${escapeHTML(c.address)}" placeholder="Adresse complète" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section box-soft" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+            <div>
+              <div class="section-label">📸 Photo professionnelle sur le CV (facultative)</div>
+              <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Portrait net aux épaules, fond neutre, tenue sobre. Aucun selfie ni filtre.</div>
+            </div>
+            <div class="chips-wrap">
+              ${s.photoDataUrl ? `<img src="${s.photoDataUrl}" alt="Aperçu" style="width:36px; height:44px; object-fit:cover; border-radius:4px; border:1px solid var(--navy);" />` : ''}
+              <label class="btn btn-navy btn-sm">
+                ${s.photoDataUrl ? 'Changer' : 'Importer une photo'}
+                <input type="file" accept="image/*" id="input-photo-upload" class="hidden-input" />
+              </label>
+              ${s.photoDataUrl ? `<button type="button" class="btn btn-burgundy btn-sm" data-action="remove-photo">Retirer</button>` : ''}
+            </div>
+          </div>
+
+          <div class="callout-info">
+            <div class="section-label" style="margin-bottom:6px;">📞 Script de messagerie vocale à enregistrer</div>
+            <div style="background:var(--white); padding:8px 10px; border-radius:6px; border:1px solid #C5D6EC; font-style:italic;">
+              « Bonjour, vous êtes bien sur la messagerie de <strong id="voicemail-name">${escapeHTML(fullName)}</strong>. Je ne suis pas disponible pour le moment, merci de me laisser un message et je vous rappellerai dès que possible. »
+            </div>
+          </div>
+        `;
+      }
+
+      function renderStep2() {
+        const cv = state.cv;
+        const lvl = state.level;
+
+        return `
+          <div class="step-header">
+            <div>
+              <h2 class="step-title">Étape 2 — Mon CV (${lvl === '2nde' ? 'Seconde' : lvl === '1re' ? 'Première' : 'Terminale'})</h2>
+              <p class="step-desc">Un CV professionnel tient impérativement sur <strong>1 seule page</strong>.</p>
+            </div>
+          </div>
+
+          <!-- 1. Profil -->
+          <div class="form-section">
+            <div class="section-head">
+              <span class="section-label">1. Profil / Accroche (2-3 lignes)</span>
+              <button type="button" class="btn btn-soft-navy btn-sm" data-action="insert-profile-model">✨ Insérer un modèle adapté au niveau</button>
+            </div>
+            <textarea id="cv-profile-ta" class="textarea" rows="3" data-bind="cv.profile" placeholder="Résumez votre sérieux, votre classe et votre objectif...">${escapeHTML(cv.profile)}</textarea>
+          </div>
+
+          <!-- 2. Certifications -->
+          <div class="form-section box-soft">
+            <div class="section-label" style="margin-bottom:8px;">2. Certifications</div>
+            <div id="certifications-container">
+              ${renderCertificationsHTML()}
+            </div>
+            <div style="display:flex; gap:8px; margin-top:10px;">
+              <input id="custom-cert-input" class="input" type="text" placeholder="Ajouter une autre certification (ex. : SSIAP 1, PSE1, H0B0...)" />
+              <button type="button" class="btn btn-navy" data-action="add-custom-cert" style="white-space:nowrap;">+ Ajouter</button>
+            </div>
+          </div>
+
+          <!-- 3. Formation -->
+          <div class="form-section">
+            <div class="section-head">
+              <span class="section-label">3. Formation</span>
+              <button type="button" class="btn btn-navy btn-sm" data-action="add-formation">+ Ajouter</button>
+            </div>
+            ${cv.formations.map(f => `
+              <div class="item-card">
+                <div class="item-row">
+                  <input class="input" style="width:120px; flex-shrink:0;" type="text" data-list="formations" data-id="${f.id}" data-field="period" value="${escapeHTML(f.period)}" placeholder="2025 – 2026" />
+                  <input class="input" style="flex:1; min-width:160px; font-weight:700;" type="text" data-list="formations" data-id="${f.id}" data-field="title" value="${escapeHTML(f.title)}" placeholder="Intitulé de la formation" />
+                  <button type="button" class="btn-danger-text" data-action="remove-formation" data-id="${f.id}">Suppr.</button>
+                </div>
+                <input class="input" type="text" data-list="formations" data-id="${f.id}" data-field="details" value="${escapeHTML(f.details)}" placeholder="Lieu, établissement et enseignements clés" />
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- 4. Expériences + Assistant reformulation -->
+          <div class="form-section">
+            <div class="section-head">
+              <span class="section-label">4. Expériences, PFMP &amp; Engagements</span>
+              <button type="button" class="btn btn-navy btn-sm" data-action="add-experience">+ Ajouter</button>
+            </div>
+            ${cv.experiences.map(e => `
+              <div class="item-card">
+                <div class="item-row">
+                  <input class="input" style="width:120px; flex-shrink:0;" type="text" data-list="experiences" data-id="${e.id}" data-field="period" value="${escapeHTML(e.period)}" placeholder="Mai 2025" />
+                  <input class="input" style="flex:1; min-width:160px; font-weight:700;" type="text" data-list="experiences" data-id="${e.id}" data-field="title" value="${escapeHTML(e.title)}" placeholder="Poste / PFMP & Structure" />
+                  <button type="button" class="btn-danger-text" data-action="remove-experience" data-id="${e.id}">Suppr.</button>
+                </div>
+                <textarea id="exp-details-${e.id}" class="textarea" rows="2" data-list="experiences" data-id="${e.id}" data-field="details" placeholder="Missions réalisées avec verbes d'action...">${escapeHTML(e.details)}</textarea>
+              </div>
+            `).join('')}
+
+            <div class="callout-info" style="margin-top:8px;">
+              <div class="section-label" style="margin-bottom:6px;">✨ Assistant de reformulation professionnelle (Spécial 1re / Terminale)</div>
+              ${REFORMULATIONS.map((r, idx) => `
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-top:1px solid #D3E1F2;">
+                  <div style="flex:1; min-width:200px; font-size:12px;">
+                    <span style="color:var(--burgundy); text-decoration:line-through;">${escapeHTML(r.weak)}</span><br/>
+                    <strong style="color:var(--navy);">→ ${escapeHTML(r.pro)}</strong>
+                  </div>
+                  <div class="chips-wrap">
+                    <button type="button" class="btn btn-soft-navy btn-sm" data-action="insert-reformulation" data-index="${idx}">+ Insérer</button>
+                    <button type="button" class="btn btn-outline-gray btn-sm" data-action="copy-reformulation" data-index="${idx}">Copier</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- 5. Compétences -->
+          <div class="form-section">
+            <div class="section-label" style="margin-bottom:8px;">
+              5. Compétences ${lvl === 'tle' ? '(3 pôles opérationnels — Terminale)' : '(Savoir-faire & Savoir-être)'}
+            </div>
+            ${lvl === 'tle' ? `
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <div>
+                  <label class="field-label" style="color:var(--navy);">Sûreté &amp; Prévention</label>
+                  <textarea id="ta-poleSurete" class="textarea" rows="2" data-bind="cv.poleSurete">${escapeHTML(cv.poleSurete)}</textarea>
+                  <div class="chips-wrap" style="margin-top:5px;">
+                    ${SKILL_TAGS.poleSurete.map((t, i) => `<button type="button" class="helper-chip" data-action="append-skill" data-field="poleSurete" data-target="ta-poleSurete" data-index="${i}">+ ${escapeHTML(t)}</button>`).join('')}
+                  </div>
+                </div>
+                <div>
+                  <label class="field-label" style="color:var(--burgundy);">Sécurité Incendie &amp; Secours</label>
+                  <textarea id="ta-poleIncendie" class="textarea" rows="2" data-bind="cv.poleIncendie">${escapeHTML(cv.poleIncendie)}</textarea>
+                  <div class="chips-wrap" style="margin-top:5px;">
+                    ${SKILL_TAGS.poleIncendie.map((t, i) => `<button type="button" class="helper-chip" data-action="append-skill" data-field="poleIncendie" data-target="ta-poleIncendie" data-index="${i}">+ ${escapeHTML(t)}</button>`).join('')}
+                  </div>
+                </div>
+                <div>
+                  <label class="field-label" style="color:var(--navy);">Cadre Professionnel</label>
+                  <textarea id="ta-poleCadre" class="textarea" rows="2" data-bind="cv.poleCadre">${escapeHTML(cv.poleCadre)}</textarea>
+                  <div class="chips-wrap" style="margin-top:5px;">
+                    ${SKILL_TAGS.poleCadre.map((t, i) => `<button type="button" class="helper-chip" data-action="append-skill" data-field="poleCadre" data-target="ta-poleCadre" data-index="${i}">+ ${escapeHTML(t)}</button>`).join('')}
+                  </div>
+                </div>
+              </div>
+            ` : `
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <div>
+                  <label class="field-label" style="color:var(--navy);">Savoir-faire</label>
+                  <textarea id="ta-savoirFaire" class="textarea" rows="2" data-bind="cv.savoirFaire">${escapeHTML(cv.savoirFaire)}</textarea>
+                  <div class="chips-wrap" style="margin-top:5px;">
+                    ${SKILL_TAGS.savoirFaire.map((t, i) => `<button type="button" class="helper-chip" data-action="append-skill" data-field="savoirFaire" data-target="ta-savoirFaire" data-index="${i}">+ ${escapeHTML(t)}</button>`).join('')}
+                  </div>
+                </div>
+                <div>
+                  <label class="field-label" style="color:var(--burgundy);">Savoir-être</label>
+                  <textarea id="ta-savoirEtre" class="textarea" rows="2" data-bind="cv.savoirEtre">${escapeHTML(cv.savoirEtre)}</textarea>
+                  <div class="chips-wrap" style="margin-top:5px;">
+                    ${SKILL_TAGS.savoirEtre.map((t, i) => `<button type="button" class="helper-chip" data-action="append-skill" data-field="savoirEtre" data-target="ta-savoirEtre" data-index="${i}">+ ${escapeHTML(t)}</button>`).join('')}
+                  </div>
+                </div>
+              </div>
+            `}
+          </div>
+
+          <!-- 6. Centres d'intérêt -->
+          <div class="form-section">
+            <label class="section-label" style="display:block; margin-bottom:6px;">6. Centres d'intérêt &amp; Engagements citoyens</label>
+            <textarea class="textarea" rows="2" data-bind="cv.interests" placeholder="Sport en club, bénévolat, cérémonies citoyennes...">${escapeHTML(cv.interests)}</textarea>
+          </div>
+        `;
+      }
+
+      function renderStep3() {
+        const lm = state.lm;
+        return `
+          <div class="step-header">
+            <div>
+              <h2 class="step-title">Étape 3 — Lettre de motivation (VOUS – MOI – NOUS)</h2>
+              <p class="step-desc">3 paragraphes équilibrés sur 1 seule page pour convaincre l'entreprise.</p>
+            </div>
+            <button type="button" class="btn btn-burgundy btn-sm" data-action="generate-lm">✨ Générer un brouillon adapté</button>
+          </div>
+
+          <div class="form-section callout-info">
+            <strong>Méthode VOUS – MOI – NOUS :</strong><br/>
+            <strong>VOUS</strong> (pourquoi cette entreprise ?) → <strong>MOI</strong> (mes qualités prouvées par des faits) → <strong>NOUS</strong> (mes engagements pendant la PFMP + demande d'entretien).
+          </div>
+
+          ${state.level === 'tle' ? `
+            <div class="form-section box-soft">
+              <label class="field-label" style="color:var(--burgundy);">Projet post-bac / professionnel (Terminale)</label>
+              <input class="input" type="text" data-bind="company.postBacProject" value="${escapeHTML(state.company.postBacProject)}" placeholder="Ex. BTS MOS, carte pro CNAPS, concours Police/Pompiers..." />
+            </div>
+          ` : ''}
+
+          <div class="form-section">
+            <label class="field-label" style="color:var(--navy);">BLOC 1 — VOUS (Pourquoi cette entreprise ?)</label>
+            <textarea id="lm-vous" class="textarea" rows="3" data-bind="lm.vous" placeholder="Présentez votre classe, vos dates de PFMP et l'activité de la structure...">${escapeHTML(lm.vous)}</textarea>
+            <div class="chips-wrap" style="margin-top:6px;">
+              ${LM_STARTERS.vous.map((txt, i) => `<button type="button" class="helper-chip" data-action="append-lm" data-block="vous" data-index="${i}">+ Phrase amorce ${i + 1}</button>`).join('')}
+            </div>
+          </div>
+
+          <div class="form-section">
+            <label class="field-label" style="color:var(--burgundy);">BLOC 2 — MOI (Qui suis-je et quelles preuves ?)</label>
+            <textarea id="lm-moi" class="textarea" rows="3" data-bind="lm.moi" placeholder="Appuyez vos qualités sur des faits concrets (sport, stage de 3e, PFMP, SST)...">${escapeHTML(lm.moi)}</textarea>
+            <div class="chips-wrap" style="margin-top:6px;">
+              ${LM_STARTERS.moi.map((txt, i) => `<button type="button" class="helper-chip" data-action="append-lm" data-block="moi" data-index="${i}">+ Phrase amorce ${i + 1}</button>`).join('')}
+            </div>
+          </div>
+
+          <div class="form-section">
+            <label class="field-label" style="color:var(--navy);">BLOC 3 — NOUS (Engagements &amp; Entretien)</label>
+            <textarea id="lm-nous" class="textarea" rows="3" data-bind="lm.nous" placeholder="Affirmez votre ponctualité, votre discrétion et proposez un entretien...">${escapeHTML(lm.nous)}</textarea>
+            <div class="chips-wrap" style="margin-top:6px;">
+              ${LM_STARTERS.nous.map((txt, i) => `<button type="button" class="helper-chip" data-action="append-lm" data-block="nous" data-index="${i}">+ Phrase amorce ${i + 1}</button>`).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderStep4() {
+        const cvFile = getNormalizedFileName('CV', 'pdf');
+        const lmFile = getNormalizedFileName('LM', 'pdf');
+        const fullName = `${state.student.firstName || '[Prénom]'} ${(state.student.lastName || '[NOM]').toUpperCase()}`.trim();
+        const phoneScript = `Bonjour Madame/Monsieur, je suis ${fullName}, élève en ${getLevelLabel(state.level)} au ${state.student.school || 'Lycée François Arago'}. Je vous ai adressé ma candidature par mail le [Date] pour une PFMP du ${state.student.pfmpStart || '[Date début]'} au ${state.student.pfmpEnd || '[Date fin]'}. Je souhaitais m'assurer que vous l'aviez bien reçue et savoir si vous seriez disponible pour un court entretien.`;
+
+        return `
+          <div class="step-header">
+            <div>
+              <h2 class="step-title">Étape 4 — E-mail, Relance J+7 &amp; Tableau de suivi</h2>
+              <p class="step-desc">Envoyez vos fichiers uniquement en <strong>PDF</strong> avec un nommage professionnel.</p>
+            </div>
+          </div>
+
+          <div class="form-section callout-info">
+            <strong>📎 Nommage obligatoire des pièces jointes (sans accents ni espaces) :</strong>
+            <div class="chips-wrap" style="margin-top:6px;">
+              <code style="background:var(--white); padding:4px 8px; border-radius:5px; border:1px solid #C5D6EC; font-weight:700; color:var(--navy);">${escapeHTML(cvFile)}</code>
+              <code style="background:var(--white); padding:4px 8px; border-radius:5px; border:1px solid #C5D6EC; font-weight:700; color:var(--navy);">${escapeHTML(lmFile)}</code>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="section-head">
+              <span class="section-label">1. Objet &amp; Corps de l'e-mail</span>
+              <div class="chips-wrap">
+                <button type="button" class="btn btn-outline-gray btn-sm" data-action="regen-mail">🔄 Régénérer le mail</button>
+                <button type="button" class="btn btn-navy btn-sm" data-action="copy-mail">📋 Copier l'e-mail</button>
+              </div>
+            </div>
+            <input id="mail-subject-input" class="input" style="font-weight:700; color:var(--navy); margin-bottom:8px;" type="text" data-bind="mail.subject" value="${escapeHTML(state.mail.subject)}" />
+            <textarea id="mail-body-ta" class="textarea" rows="8" data-bind="mail.body">${escapeHTML(state.mail.body)}</textarea>
+          </div>
+
+          <div class="form-section box-soft">
+            <div class="section-head">
+              <span class="section-label burgundy">2. Relance à J+7 (Mail &amp; Appel)</span>
+              <button type="button" class="btn btn-burgundy btn-sm" data-action="copy-followup">📋 Copier le mail de relance</button>
+            </div>
+            <textarea id="mail-followup-ta" class="textarea" rows="4" data-bind="mail.followup">${escapeHTML(state.mail.followup)}</textarea>
+
+            <div style="margin-top:10px; background:var(--white); padding:10px; border-radius:6px; border:1px solid var(--border);">
+              <div class="section-head" style="margin-bottom:4px;">
+                <span style="font-size:12px; font-weight:700; color:var(--navy);">📞 Script d'appel téléphonique</span>
+                <button type="button" class="btn btn-soft-navy btn-sm" data-action="copy-phone-script">📋 Copier le script</button>
+              </div>
+              <div id="phone-script-text" style="font-size:12px; font-style:italic; color:var(--text-muted);">${escapeHTML(phoneScript)}</div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="section-head">
+              <span class="section-label">3. Tableau de suivi des candidatures</span>
+              <button type="button" class="btn btn-navy btn-sm" data-action="add-tracker">+ Ajouter une ligne</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Structure</th>
+                    <th>Contact</th>
+                    <th>Envoi</th>
+                    <th>Relance J+7</th>
+                    <th>Résultat</th>
+                    <th style="text-align:center;">✕</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${state.tracker.map(t => `
+                    <tr>
+                      <td><input class="cell-input" style="font-weight:700;" type="text" data-tracker-id="${t.id}" data-field="company" value="${escapeHTML(t.company)}" /></td>
+                      <td><input class="cell-input" type="text" data-tracker-id="${t.id}" data-field="contact" value="${escapeHTML(t.contact)}" /></td>
+                      <td><input class="cell-input" style="width:82px;" type="text" data-tracker-id="${t.id}" data-field="dateSent" value="${escapeHTML(t.dateSent)}" /></td>
+                      <td><input class="cell-input" style="width:82px; color:var(--burgundy); font-weight:700;" type="text" data-tracker-id="${t.id}" data-field="dateFollowup" value="${escapeHTML(t.dateFollowup)}" /></td>
+                      <td><input class="cell-input" type="text" data-tracker-id="${t.id}" data-field="result" value="${escapeHTML(t.result)}" /></td>
+                      <td style="text-align:center;">
+                        <button type="button" class="btn-danger-text" data-action="remove-tracker" data-id="${t.id}">✕</button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderStep5() {
+        return `
+          <div class="step-header">
+            <div>
+              <h2 class="step-title">Étape 5 — Améliorer un dossier existant (Spécial 1re &amp; Terminale)</h2>
+              <p class="step-desc">Collez votre ancien CV ou lettre pour repérer les formulations scolaires à professionnaliser.</p>
+            </div>
+          </div>
+
+          <div class="form-section box-soft">
+            <div class="section-label burgundy" style="margin-bottom:6px;">🧪 Analyseur automatique d'ancien CV / Lettre</div>
+            <textarea class="textarea" rows="5" data-bind="analyzerText" placeholder="Collez ici le texte de votre ancien CV ou lettre (ex. : Curriculum Vitae, j'ai fait des rondes, j'ai accueilli les gens, cahier de sécurité, dynamique et motivé)...">${escapeHTML(state.analyzerText)}</textarea>
+            <div id="analyzer-results-box" style="margin-top:10px;">
+              ${renderAnalyzerResultsHTML()}
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="section-label" style="margin-bottom:8px;">📈 Checklist d'évolution annuelle</div>
+            <div class="callout-info" style="margin-bottom:10px;">
+              <strong>Passage Seconde → Première :</strong><br/>
+              • Remonter les PFMP de Seconde au-dessus de la formation.<br/>
+              • Reformuler chaque mission avec des verbes d'action professionnels.<br/>
+              • Ajouter les certifications obtenues (SST) et alléger le stage de 3e.
+            </div>
+            <div class="callout-info" style="border-left-color:var(--burgundy); background:var(--burgundy-soft);">
+              <strong style="color:var(--burgundy);">Passage Première → Terminale :</strong><br/>
+              • Afficher les certifications clés dans le bandeau titre du CV.<br/>
+              • Structurer les compétences en 3 pôles (Sûreté, Incendie/Secours, Cadre pro).<br/>
+              • Retirer le stage de 3e et relier la lettre au projet post-bac (BTS MOS, CNAPS, concours).
+            </div>
+          </div>
+        `;
+      }
+
+      function renderStep6() {
+        const items = computeChecklist10();
+        const doneCount = items.filter(i => i.done).length;
+        const pct = Math.round((doneCount / items.length) * 100);
+
+        return `
+          <div class="step-header">
+            <div>
+              <h2 class="step-title">Étape 6 — Auto-contrôle (10 points) &amp; Exports</h2>
+              <p class="step-desc">Validez les 10 points obligatoires avant d'envoyer votre candidature.</p>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:700; margin-bottom:6px;">
+              <span style="color:var(--navy);">Progression globale</span>
+              <span id="checklist-progress-text" style="color:var(--burgundy);">${doneCount} / 10 (${pct}%)</span>
+            </div>
+            <div class="progress-track">
+              <div id="checklist-progress-bar" class="progress-fill" style="width:${pct}%;"></div>
+            </div>
+          </div>
+
+          <div class="form-section" id="checklist-list">
+            ${items.map((it, idx) => `
+              <label class="check-row" style="${it.auto ? 'background:var(--white);' : 'cursor:pointer;'}">
+                ${it.auto
+                  ? `<span style="font-size:15px; line-height:1.2;">${it.done ? '✅' : '⚠️'}</span>`
+                  : `<input type="checkbox" data-check-key="${it.key}" ${it.done ? 'checked' : ''} />`
+                }
+                <span>
+                  <strong>${idx + 1}.</strong> ${escapeHTML(it.text)}
+                  ${it.auto ? '<em style="font-size:11px; color:var(--text-muted);"> (vérification automatique)</em>' : ''}
+                </span>
+              </label>
+            `).join('')}
+          </div>
+
+          <div class="form-section box-soft">
+            <div class="section-label" style="margin-bottom:10px;">🚀 Exports directs &amp; Copier-Coller</div>
+            <div class="grid-2">
+              <button type="button" class="btn btn-outline-navy" data-action="export-copy" data-doc="cv">📋 Copier le CV (Word/LO)</button>
+              <button type="button" class="btn btn-outline-navy" data-action="export-copy" data-doc="lm">📋 Copier la Lettre (Word/LO)</button>
+              <button type="button" class="btn btn-burgundy" data-action="export-pdf" data-doc="cv">📥 Exporter le CV en PDF</button>
+              <button type="button" class="btn btn-burgundy" data-action="export-pdf" data-doc="lm">📥 Exporter la Lettre en PDF</button>
+              <button type="button" class="btn btn-navy" data-action="export-word" data-doc="cv">📘 Exporter le CV en Word (.doc)</button>
+              <button type="button" class="btn btn-navy" data-action="export-word" data-doc="lm">📘 Exporter la Lettre en Word (.doc)</button>
+            </div>
+          </div>
+        `;
+      }
+
+      /* ============================================================
+         8. MISES À JOUR CIBLÉES SANS PERTE DE FOCUS
+         ============================================================ */
+      function updateTargetedBadges() {
+        const emailBadge = document.getElementById('email-validator-badge');
+        if (emailBadge) {
+          const chk = validateProEmail(state.student.email);
+          emailBadge.className = chk.valid ? 'callout-ok' : 'callout-alert';
+          emailBadge.textContent = `${chk.valid ? '✅' : '⚠️'} ${chk.msg}`;
+        }
+
+        const vmName = document.getElementById('voicemail-name');
+        if (vmName) {
+          vmName.textContent = `${state.student.firstName || '[Prénom]'} ${(state.student.lastName || '[NOM]').toUpperCase()}`.trim();
+        }
+
+        const analyzerBox = document.getElementById('analyzer-results-box');
+        if (analyzerBox) {
+          analyzerBox.innerHTML = renderAnalyzerResultsHTML();
+        }
+      }
+
+      function refreshCertificationsUI() {
+        const box = document.getElementById('certifications-container');
+        if (box) box.innerHTML = renderCertificationsHTML();
+        syncMailFromState(false);
+        saveStateNow();
+        renderLivePreview();
+      }
+
+      /* ============================================================
+         9. COPIER-COLLER & EXPORTS (PDF, WORD .DOC, JSON)
+         ============================================================ */
+      function copyPlainText(text, msg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(msg || 'Copié dans le presse-papiers !', '📋');
+        } catch (e) {
+          showToast('Copie impossible sur ce navigateur.', '⚠️');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function copyRichDocument(docType) {
+        const html = docType === 'cv' ? buildCVHTML(true) : buildLMHTML(true);
+        const container = document.createElement('div');
+        container.innerHTML = html;
+        container.style.position = 'fixed';
+        container.style.left = '-9999px';
+        container.style.background = '#FFFFFF';
+        document.body.appendChild(container);
+
+        const range = document.createRange();
+        range.selectNodeContents(container);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        try {
+          document.execCommand('copy');
+          showToast(`${docType === 'cv' ? 'CV' : 'Lettre'} copié avec mise en forme (collez dans Word/LibreOffice) !`, '📋');
+        } catch (e) {
+          showToast('Erreur lors de la copie.', '⚠️');
+        }
+        sel.removeAllRanges();
+        document.body.removeChild(container);
+      }
+
+      function exportPDF(docType) {
+        const fileName = getNormalizedFileName(docType === 'cv' ? 'CV' : 'LM', 'pdf');
+        const html = docType === 'cv' ? buildCVHTML(true) : buildLMHTML(true);
+
+        if (typeof window.html2pdf === 'function') {
+          const wrapper = document.createElement('div');
+          wrapper.style.padding = '12mm';
+          wrapper.style.background = '#FFFFFF';
+          wrapper.innerHTML = html;
+          window.html2pdf().set({
+            margin: 0,
+            filename: fileName,
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2, useCORS: true },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+          }).from(wrapper).save().then(() => {
+            showToast(`PDF téléchargé : ${fileName}`, '📥');
+          }).catch(() => {
+            setPreviewTab(docType);
+            window.print();
+          });
+        } else {
+          setPreviewTab(docType);
+          showToast('Ouverture de l\'impression A4 (choisissez « Enregistrer en PDF »).', '🖨️');
+          setTimeout(() => window.print(), 150);
+        }
+      }
+
+      function exportWord(docType) {
+        const fileName = getNormalizedFileName(docType === 'cv' ? 'CV' : 'LM', 'doc');
+        const content = docType === 'cv' ? buildCVHTML(true) : buildLMHTML(true);
+        const wordDoc = `
+          <html xmlns:o="urn:schemas-microsoft-com:office:office"
+                xmlns:w="urn:schemas-microsoft-com:office:word"
+                xmlns="http://www.w3.org/TR/REC-html40">
+          <head>
+            <meta charset="utf-8" />
+            <title>${escapeHTML(fileName)}</title>
+            <style>
+              @page { size: A4; margin: 1.5cm; }
+              body { font-family: Calibri, Arial, sans-serif; color: #1F2937; }
+            </style>
+          </head>
+          <body>${content}</body>
+          </html>`;
+
+        const blob = new Blob(['\ufeff', wordDoc], { type: 'application/msword;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`Word téléchargé : ${fileName}`, '📘');
+      }
+
+      /* ============================================================
+         10. RENDU GLOBAL & NAVIGATION
+         ============================================================ */
+      function renderLevelButtons() {
+        document.querySelectorAll('#level-switcher .lvl-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.level === state.level);
+        });
+      }
+
+      function renderStepper() {
+        const nav = document.getElementById('stepper-nav');
+        nav.innerHTML = STEPS.map(s => `
+          <button type="button" class="step-btn ${state.currentStep === s.id ? 'active' : ''}" data-step="${s.id}">
+            ${escapeHTML(s.short)}
+          </button>
+        `).join('');
+
+        document.getElementById('step-indicator').textContent = `Étape ${state.currentStep} / 6`;
+        document.getElementById('btn-prev-step').disabled = state.currentStep === 1;
+        document.getElementById('btn-next-step').disabled = state.currentStep === 6;
+      }
+
+      function renderStepContent() {
+        const container = document.getElementById('step-container');
+        switch (state.currentStep) {
+          case 1: container.innerHTML = renderStep1(); break;
+          case 2: container.innerHTML = renderStep2(); break;
+          case 3: container.innerHTML = renderStep3(); break;
+          case 4: container.innerHTML = renderStep4(); break;
+          case 5: container.innerHTML = renderStep5(); break;
+          case 6: container.innerHTML = renderStep6(); break;
+        }
+      }
+
+      function renderPreviewTabs() {
+        document.querySelectorAll('#preview-tabs .tab-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === state.previewTab);
+        });
+      }
+
+      function renderLivePreview() {
+        const area = document.getElementById('print-area');
+        if (!area) return;
+        if (state.previewTab === 'cv') area.innerHTML = buildCVHTML(false);
+        else if (state.previewTab === 'lm') area.innerHTML = buildLMHTML(false);
+        else area.innerHTML = buildMailPreviewHTML();
+      }
+
+      function renderAll() {
+        renderLevelButtons();
+        renderStepper();
+        renderStepContent();
+        renderPreviewTabs();
+        renderLivePreview();
+      }
+
+      function setPreviewTab(tab) {
+        state.previewTab = tab;
+        saveStateNow();
+        renderPreviewTabs();
+        renderLivePreview();
+      }
+
+      function setStep(stepNum) {
+        state.currentStep = Math.max(1, Math.min(6, stepNum));
+        if (state.currentStep === 2) state.previewTab = 'cv';
+        else if (state.currentStep === 3) state.previewTab = 'lm';
+        else if (state.currentStep === 4) state.previewTab = 'mail';
+        saveStateNow();
+        renderStepper();
+        renderStepContent();
+        renderPreviewTabs();
+        renderLivePreview();
+      }
+
+      /* ============================================================
+         11. DÉLÉGATION D'ÉVÉNEMENTS (ZÉRO ONCLICK INLINE FRAGILE)
+         ============================================================ */
+      function bindEvents() {
+        // Sélecteur de niveau
+        document.getElementById('level-switcher').addEventListener('click', (e) => {
+          const btn = e.target.closest('.lvl-btn');
+          if (!btn) return;
+          state.level = btn.dataset.level;
+          syncMailFromState(false);
+          saveStateNow();
+          renderAll();
+          showToast(`Mode ${getLevelLabel(state.level)} activé`, '🎓');
+        });
+
+        // Actions header
+        document.getElementById('btn-load-example').addEventListener('click', loadExampleForLevel);
+
+        document.getElementById('btn-export-json').addEventListener('click', () => {
+          const fileName = getNormalizedFileName('Profil_PFMP', 'json');
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = fileName;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast(`Profil sauvegardé : ${fileName}`, '💾');
+        });
+
+        document.getElementById('input-import-json').addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            try {
+              state = normalizeState(JSON.parse(ev.target.result));
+              syncMailFromState(false);
+              saveStateNow();
+              renderAll();
+              showToast('Profil chargé avec succès !', '📂');
+            } catch (err) {
+              showToast('Fichier JSON invalide.', '⚠️');
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+
+        // Modale réinitialisation
+        const resetModal = document.getElementById('reset-modal');
+        document.getElementById('btn-open-reset').addEventListener('click', () => resetModal.classList.add('open'));
+        document.getElementById('btn-cancel-reset').addEventListener('click', () => resetModal.classList.remove('open'));
+        document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+          state = createDefaultState();
+          syncMailFromState(true);
+          saveStateNow();
+          resetModal.classList.remove('open');
+          renderAll();
+          showToast('Dossier réinitialisé.', '🗑️');
+        });
+
+        // Stepper & Précédent/Suivant
+        document.getElementById('stepper-nav').addEventListener('click', (e) => {
+          const btn = e.target.closest('.step-btn');
+          if (!btn) return;
+          setStep(Number(btn.dataset.step));
+        });
+        document.getElementById('btn-prev-step').addEventListener('click', () => setStep(state.currentStep - 1));
+        document.getElementById('btn-next-step').addEventListener('click', () => setStep(state.currentStep + 1));
+
+        // Onglets aperçu & exports rapides
+        document.getElementById('preview-tabs').addEventListener('click', (e) => {
+          const btn = e.target.closest('.tab-btn');
+          if (!btn) return;
+          setPreviewTab(btn.dataset.tab);
+        });
+
+        document.getElementById('btn-copy-active').addEventListener('click', () => {
+          if (state.previewTab === 'mail') {
+            copyPlainText(`${state.mail.subject}\n\n${state.mail.body}`, 'E-mail copié !');
+          } else {
+            copyRichDocument(state.previewTab);
+          }
+        });
+
+        document.getElementById('btn-pdf-active').addEventListener('click', () => {
+          exportPDF(state.previewTab === 'lm' ? 'lm' : 'cv');
+        });
+
+        document.getElementById('btn-word-active').addEventListener('click', () => {
+          exportWord(state.previewTab === 'lm' ? 'lm' : 'cv');
+        });
+
+        // Délégation INPUT fluide sur #step-container (NE RECONSTRUIT JAMAIS LE FORMULAIRE)
+        const stepContainer = document.getElementById('step-container');
+
+        stepContainer.addEventListener('input', (e) => {
+          const el = e.target;
+
+          // 1. Binding direct (ex: student.firstName, cv.profile, lm.vous, mail.body...)
+          if (el.dataset.bind) {
+            const parts = el.dataset.bind.split('.');
+            if (parts.length === 1) {
+              state[parts[0]] = el.value;
+            } else if (parts.length === 2) {
+              state[parts[0]][parts[1]] = el.value;
+              if (parts[0] === 'mail') state.mail.customEdited = true;
+              if (parts[0] === 'student' || parts[0] === 'company') syncMailFromState(false);
+            }
+            scheduleSave();
+            schedulePreviewUpdate();
+            return;
+          }
+
+          // 2. Listes Formations / Expériences
+          if (el.dataset.list && el.dataset.id && el.dataset.field) {
+            const arr = state.cv[el.dataset.list];
+            const item = arr && arr.find(x => x.id === el.dataset.id);
+            if (item) item[el.dataset.field] = el.value;
+            scheduleSave();
+            schedulePreviewUpdate();
+            return;
+          }
+
+          // 3. Tableau de suivi
+          if (el.dataset.trackerId && el.dataset.field) {
+            const row = state.tracker.find(x => x.id === el.dataset.trackerId);
+            if (row) row[el.dataset.field] = el.value;
+            scheduleSave();
+          }
+        });
+
+        // Touche Entrée dans l'ajout de certification personnalisée
+        stepContainer.addEventListener('keydown', (e) => {
+          if (e.target && e.target.id === 'custom-cert-input' && e.key === 'Enter') {
+            e.preventDefault();
+            addCustomCertification();
+          }
+        });
+
+        // Upload photo & checkboxes manuelles
+        stepContainer.addEventListener('change', (e) => {
+          const el = e.target;
+          if (el.id === 'input-photo-upload') {
+            const file = el.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+              state.student.photoDataUrl = ev.target.result;
+              saveStateNow();
+              renderStepContent();
+              renderLivePreview();
+              showToast('Photo ajoutée au CV !', '📸');
+            };
+            reader.readAsDataURL(file);
+            el.value = '';
+            return;
+          }
+
+          if (el.dataset.checkKey) {
+            state.manualChecks[el.dataset.checkKey] = el.checked;
+            saveStateNow();
+            const items = computeChecklist10();
+            const doneCount = items.filter(i => i.done).length;
+            const pct = Math.round((doneCount / items.length) * 100);
+            const txt = document.getElementById('checklist-progress-text');
+            const bar = document.getElementById('checklist-progress-bar');
+            if (txt) txt.textContent = `${doneCount} / 10 (${pct}%)`;
+            if (bar) bar.style.width = `${pct}%`;
+          }
+        });
+
+        // Délégation CLICK sur les boutons d'action de #step-container
+        stepContainer.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-action]');
+          if (!btn) return;
+          const action = btn.dataset.action;
+
+          if (action === 'remove-photo') {
+            state.student.photoDataUrl = '';
+            saveStateNow();
+            renderStepContent();
+            renderLivePreview();
+            showToast('Photo retirée du CV.', '🗑️');
+          } else if (action === 'insert-profile-model') {
+            const models = {
+              '2nde': "Élève motivé en Seconde Bac Pro Métiers de la Sécurité, sérieux, ponctuel et respectueux des règles. Je souhaite découvrir le fonctionnement d'une équipe sur le terrain et m'investir avec rigueur.",
+              '1re': "Élève en Première Bac Pro Métiers de la Sécurité, rigoureux et réactif. Fort de mes premières PFMP, je souhaite consolider mes compétences en contrôle d'accès et en prévention incendie.",
+              'tle': "Élève en Terminale Bac Pro Métiers de la Sécurité, opérationnel en appui d'équipe. Je recherche ma dernière PFMP pour confirmer mon projet professionnel dans le secteur de la sécurité."
+            };
+            state.cv.profile = models[state.level];
+            const ta = document.getElementById('cv-profile-ta');
+            if (ta) ta.value = state.cv.profile;
+            saveStateNow();
+            renderLivePreview();
+            showToast('Modèle d\'accroche inséré !', '✨');
+          } else if (action === 'toggle-cert') {
+            const cert = btn.dataset.cert;
+            const idx = state.cv.certifications.indexOf(cert);
+            if (idx >= 0) state.cv.certifications.splice(idx, 1);
+            else state.cv.certifications.push(cert);
+            refreshCertificationsUI();
+          } else if (action === 'add-custom-cert') {
+            addCustomCertification();
+          } else if (action === 'remove-cert') {
+            const cert = btn.dataset.cert;
+            state.cv.certifications = state.cv.certifications.filter(c => c !== cert);
+            refreshCertificationsUI();
+            showToast(`Certification « ${cert} » retirée.`, '🗑️');
+          } else if (action === 'add-formation') {
+            state.cv.formations.unshift({ id: uid(), period: '', title: '', details: '' });
+            saveStateNow();
+            renderStepContent();
+            renderLivePreview();
+          } else if (action === 'remove-formation') {
+            state.cv.formations = state.cv.formations.filter(x => x.id !== btn.dataset.id);
+            saveStateNow();
+            renderStepContent();
+            renderLivePreview();
+          } else if (action === 'add-experience') {
+            state.cv.experiences.unshift({ id: uid(), period: '', title: '', details: '' });
+            saveStateNow();
+            renderStepContent();
+            renderLivePreview();
+          } else if (action === 'remove-experience') {
+            state.cv.experiences = state.cv.experiences.filter(x => x.id !== btn.dataset.id);
+            saveStateNow();
+            renderStepContent();
+            renderLivePreview();
+          } else if (action === 'insert-reformulation') {
+            const ref = REFORMULATIONS[Number(btn.dataset.index)];
+            if (!ref) return;
+            if (!state.cv.experiences.length) {
+              state.cv.experiences.push({ id: uid(), period: '', title: 'PFMP Sécurité', details: '' });
+              renderStepContent();
+            }
+            const targetExp = state.cv.experiences[0];
+            targetExp.details = targetExp.details ? `${targetExp.details} ${ref.pro}` : ref.pro;
+            const ta = document.getElementById(`exp-details-${targetExp.id}`);
+            if (ta) ta.value = targetExp.details;
+            saveStateNow();
+            renderLivePreview();
+            showToast('Formulation pro insérée dans la 1re expérience !', '✨');
+          } else if (action === 'copy-reformulation') {
+            const ref = REFORMULATIONS[Number(btn.dataset.index)];
+            if (ref) copyPlainText(ref.pro, 'Formulation copiée !');
+          } else if (action === 'append-skill') {
+            const field = btn.dataset.field;
+            const targetId = btn.dataset.target;
+            const tag = SKILL_TAGS[field] && SKILL_TAGS[field][Number(btn.dataset.index)];
+            if (!tag) return;
+            const cur = (state.cv[field] || '').trim();
+            state.cv[field] = cur ? `${cur}, ${tag}` : tag;
+            const ta = document.getElementById(targetId);
+            if (ta) ta.value = state.cv[field];
+            saveStateNow();
+            renderLivePreview();
+          } else if (action === 'generate-lm') {
+            generateLMDraft(true);
+          } else if (action === 'append-lm') {
+            const block = btn.dataset.block;
+            const phrase = LM_STARTERS[block] && LM_STARTERS[block][Number(btn.dataset.index)];
+            if (!phrase) return;
+            const cur = (state.lm[block] || '').trim();
+            state.lm[block] = cur ? `${cur} ${phrase}` : phrase;
+            const ta = document.getElementById(`lm-${block}`);
+            if (ta) ta.value = state.lm[block];
+            saveStateNow();
+            renderLivePreview();
+          } else if (action === 'regen-mail') {
+            state.mail.customEdited = false;
+            syncMailFromState(true);
+            const sEl = document.getElementById('mail-subject-input');
+            const bEl = document.getElementById('mail-body-ta');
+            const fEl = document.getElementById('mail-followup-ta');
+            if (sEl) sEl.value = state.mail.subject;
+            if (bEl) bEl.value = state.mail.body;
+            if (fEl) fEl.value = state.mail.followup;
+            saveStateNow();
+            renderLivePreview();
+            showToast('E-mail régénéré !', '🔄');
+          } else if (action === 'copy-mail') {
+            copyPlainText(`${state.mail.subject}\n\n${state.mail.body}`, 'E-mail copié !');
+          } else if (action === 'copy-followup') {
+            copyPlainText(state.mail.followup, 'Mail de relance copié !');
+          } else if (action === 'copy-phone-script') {
+            const el = document.getElementById('phone-script-text');
+            if (el) copyPlainText(el.textContent, 'Script d\'appel copié !');
+          } else if (action === 'add-tracker') {
+            state.tracker.unshift({
+              id: uid(),
+              company: state.company.name || 'Nouvelle structure',
+              contact: state.company.recipient || '',
+              dateSent: todayFR(),
+              dateFollowup: addDaysFR(7),
+              result: 'À envoyer'
+            });
+            saveStateNow();
+            renderStepContent();
+          } else if (action === 'remove-tracker') {
+            state.tracker = state.tracker.filter(x => x.id !== btn.dataset.id);
+            saveStateNow();
+            renderStepContent();
+          } else if (action === 'export-copy') {
+            copyRichDocument(btn.dataset.doc);
+          } else if (action === 'export-pdf') {
+            exportPDF(btn.dataset.doc);
+          } else if (action === 'export-word') {
+            exportWord(btn.dataset.doc);
+          }
+        });
+      }
+
+      function addCustomCertification() {
+        const input = document.getElementById('custom-cert-input');
+        if (!input) return;
+        const val = input.value.trim();
+        if (!val) {
+          showToast('Saisissez une certification avant d\'ajouter.', '⚠️');
+          input.focus();
+          return;
+        }
+        const exists = state.cv.certifications.some(c => c.toLowerCase() === val.toLowerCase());
+        if (exists) {
+          showToast('Cette certification est déjà présente.', '⚠️');
+          input.value = '';
+          input.focus();
+          return;
+        }
+        const presetMatch = PRESET_CERTS.find(c => c.toLowerCase() === val.toLowerCase());
+        state.cv.certifications.push(presetMatch || val);
+        input.value = '';
+        refreshCertificationsUI();
+        input.focus();
+        showToast(`Certification « ${presetMatch || val} » ajoutée !`, '✅');
+      }
+
+      /* ============================================================
+         12. INITIALISATION FIABLE AU DÉMARRAGE
+         ============================================================ */
+      function init() {
+        try {
+          loadStateSafe();
+          bindEvents();
+          renderAll();
+        } catch (err) {
+          console.error('Erreur critique au démarrage :', err);
+          state = createDefaultState();
+          syncMailFromState(true);
+          renderAll();
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
